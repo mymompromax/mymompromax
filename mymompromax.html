@@ -211,6 +211,19 @@
   @media (prefers-reduced-motion: reduce) {
     .social-link, .bubble svg { animation: none; }
   }
+  /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
+  @media (max-aspect-ratio: 2/3) {
+    .banner-wrap {
+      width: 104%;
+      top: -30vw;
+    }
+    .sheet {
+      padding-top: 38vw;
+    }
+    .stage::after {
+      background: linear-gradient(to bottom, rgba(250, 247, 251, 0) 0, rgba(250, 247, 251, 0.18) 18vw, rgba(250, 247, 251, 0.78) 36vw, #faf7fb 50vw);
+    }
+  }
   .label {
     font-size: 0.7rem;
     font-weight: 700;
