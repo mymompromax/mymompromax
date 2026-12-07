@@ -146,21 +146,38 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px 16px;
+    gap: 34px 32px;
     width: 100%;
-    max-width: 640px;
-    padding: 0 12px;
-    margin-bottom: 28px;
+    max-width: 720px;
+    padding: 8px 16px 0;
+    margin-bottom: 36px;
   }
   .social-link {
-    width: 78px;
+    width: 84px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     text-decoration: none;
     color: #111;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transition: translate 0.35s ease;
   }
+  .social-link:nth-child(1) { animation-delay: 0.04s; }
+  .social-link:nth-child(2) { animation-delay: 0.1s; }
+  .social-link:nth-child(3) { animation-delay: 0.16s; }
+  .social-link:nth-child(4) { animation-delay: 0.22s; }
+  .social-link:nth-child(5) { animation-delay: 0.28s; }
+  .social-link:nth-child(6) { animation-delay: 0.34s; }
+  .social-link:nth-child(7) { animation-delay: 0.4s; }
+  .social-link:nth-child(8) { animation-delay: 0.46s; }
+  .social-link:nth-child(9) { animation-delay: 0.52s; }
+  .social-link:nth-child(10) { animation-delay: 0.58s; }
+  .social-link:nth-child(11) { animation-delay: 0.64s; }
+  .social-link:nth-child(12) { animation-delay: 0.7s; }
+  .social-link:nth-child(13) { animation-delay: 0.76s; }
+  .social-link:nth-child(14) { animation-delay: 0.82s; }
+  .social-link:hover { translate: 0 -8px; }
   .bubble {
     width: auto;
     height: auto;
@@ -170,12 +187,29 @@
     place-items: center;
     color: #111;
   }
-  .social-link:hover .bubble { opacity: 0.55; }
   .bubble svg {
     width: 32px;
     height: 32px;
     display: block;
     stroke-width: 2.4;
+    animation: float 3.8s ease-in-out infinite;
+    transition: scale 0.35s ease;
+  }
+  .social-link:nth-child(odd) .bubble svg { animation-delay: 0.6s; }
+  .social-link:hover .bubble svg {
+    animation-play-state: paused;
+    scale: 1.14;
+  }
+  @keyframes rise {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social-link, .bubble svg { animation: none; }
   }
   .label {
     font-size: 0.7rem;
