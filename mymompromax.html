@@ -8,19 +8,14 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --page: #f7f2fb;
     --ink: #3a2148;
-    --muted: #7a6886;
+    --muted: #8a7a94;
   }
   html, body {
     min-height: 100%;
     font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--ink);
-    background:
-      radial-gradient(900px 420px at 50% -80px, rgba(192, 38, 211, 0.22), transparent 70%),
-      radial-gradient(700px 380px at 100% 18%, rgba(124, 58, 237, 0.16), transparent 60%),
-      radial-gradient(640px 360px at 0% 30%, rgba(244, 114, 182, 0.14), transparent 62%),
-      linear-gradient(180deg, #fbf7fd 0%, var(--page) 38%, #f3e9f8 100%);
+    background: #faf7fb;
   }
   body {
     display: flex;
@@ -33,92 +28,81 @@
   .banner-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 520px;
+    aspect-ratio: 16 / 7;
+    max-height: 280px;
     overflow: hidden;
   }
   .banner-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 30%;
     display: block;
   }
   .banner-gradient {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(251, 247, 253, 0) 58%, rgba(251, 247, 253, 0.72) 82%, #fbf7fd 100%);
+    background: linear-gradient(to bottom, rgba(250, 247, 251, 0) 62%, #faf7fb 100%);
   }
   .profile {
     width: 100%;
-    margin: 8px 0 22px;
+    margin: 4px 0 16px;
     padding: 0 20px;
   }
   .username {
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    background: linear-gradient(90deg, #7c3aed, #db2777);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #7c3aed;
   }
   .name {
-    margin-top: 4px;
-    font-size: clamp(2rem, 7vw, 3.1rem);
+    margin-top: 2px;
+    font-size: clamp(1.7rem, 6vw, 2.6rem);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.05;
-    background: linear-gradient(100deg, #4c1d95 0%, #a21caf 48%, #db2777 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #3b0764;
   }
   .actions-top {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
     width: 100%;
     padding: 0 16px;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
-    padding: 0 18px;
-    border: 0;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #e4d7ee;
     border-radius: 999px;
-    color: #fff;
+    background: #fff;
+    color: #4c1d95;
     font: inherit;
-    font-size: 0.92rem;
+    font-size: 0.86rem;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.22);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .pill svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     fill: none;
-    stroke: #fff;
+    stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .pill.share { background: linear-gradient(135deg, #6d28d9 0%, #c026d3 100%); }
-  .pill.contact { background: linear-gradient(135deg, #db2777 0%, #f97316 100%); }
-  .pill:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(124, 58, 237, 0.28); }
+  .pill:hover { background: #f6f0fa; }
   .toast {
-    min-height: 1.1rem;
-    margin: -16px 0 18px;
-    font-size: 0.78rem;
-    font-weight: 700;
+    min-height: 1rem;
+    margin: -12px 0 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
     color: #7c3aed;
   }
   .featured-label {
@@ -126,75 +110,65 @@
     align-items: center;
     gap: 12px;
     width: 100%;
+    max-width: 420px;
     padding: 0 22px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
   .featured-line {
     flex: 1;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, transparent, #c026d3);
+    height: 1px;
+    background: #eadff0;
   }
-  .featured-line.right { background: linear-gradient(90deg, #7c3aed, transparent); }
   .featured-text {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #6d28d9, #db2777);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #8a7a94;
   }
   .social-row {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 14px 10px;
+    gap: 16px 14px;
     width: 100%;
-    max-width: 460px;
-    padding: 0 12px;
-    margin-bottom: 36px;
+    max-width: 420px;
+    padding: 0 16px;
+    margin-bottom: 32px;
   }
   .social-link {
-    width: 76px;
+    width: 64px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     text-decoration: none;
     color: var(--ink);
   }
   .bubble {
-    width: 58px;
-    height: 58px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     color: #fff;
-    box-shadow: 0 10px 18px rgba(48, 16, 72, 0.18);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .social-link:hover .bubble {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 14px 24px rgba(48, 16, 72, 0.24);
-  }
-  .bubble svg { width: 28px; height: 28px; display: block; }
+  .social-link:hover .bubble { transform: translateY(-2px); }
+  .bubble svg { width: 22px; height: 22px; display: block; }
   .ig .bubble { background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 48%, #6228d7 100%); }
-  .tt .bubble { background: linear-gradient(135deg, #25f4ee 0%, #111111 46%, #fe2c55 100%); }
-  .sp .bubble { background: linear-gradient(160deg, #1ed760 0%, #128a3e 100%); }
-  .sc .bubble { background: linear-gradient(160deg, #ffb020 0%, #ff5500 100%); }
-  .yt .bubble { background: linear-gradient(160deg, #ff4b4b 0%, #e10600 100%); }
+  .tt .bubble { background: #111; }
+  .sp .bubble { background: #1db954; }
+  .sc .bubble { background: #ff5500; }
+  .yt .bubble { background: #ff0000; }
   .label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: #4b3358;
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: #6b5878;
   }
   .footer {
     margin-top: auto;
-    padding: 8px 16px 28px;
-    font-size: 0.72rem;
+    padding: 8px 16px 24px;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     color: var(--muted);
@@ -218,17 +192,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
       Share
     </button>
-    <a class="pill contact" href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
-      Contact
-    </a>
   </div>
   <p class="toast" id="toast" aria-live="polite"></p>
 
   <div class="featured-label">
     <span class="featured-line"></span>
     <span class="featured-text">Featured</span>
-    <span class="featured-line right"></span>
+    <span class="featured-line"></span>
   </div>
 
   <div class="social-row">
