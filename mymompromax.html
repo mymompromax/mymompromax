@@ -146,37 +146,41 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px 10px;
+    gap: 20px 16px;
     width: 100%;
-    max-width: 560px;
+    max-width: 640px;
     padding: 0 12px;
     margin-bottom: 28px;
   }
   .social-link {
-    width: 72px;
+    width: 78px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     text-decoration: none;
-    color: var(--ink);
+    color: #111;
   }
   .bubble {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: #fff;
-    border: 1px solid #dedede;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
     display: grid;
     place-items: center;
-    color: #1c1c1c;
+    color: #111;
   }
-  .social-link:hover .bubble { background: #f3f3f3; }
-  .bubble svg { width: 18px; height: 18px; display: block; }
+  .social-link:hover .bubble { opacity: 0.55; }
+  .bubble svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+    stroke-width: 2.4;
+  }
   .label {
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: #4a4a4a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2a2a2a;
     line-height: 1.15;
   }
   .footer {
@@ -263,7 +267,7 @@
       <span class="label">Qobuz</span>
     </a>
     <a class="social-link kk" href="https://www.kkbox.com/tw/en/artist/PZFWO0Yg4cM7sKJIyu" target="_blank" rel="noopener noreferrer" aria-label="KKBOX">
-      <span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="13" font-family="Manrope, sans-serif" font-weight="800" fill="#1c1c1c">K</text></svg></span>
+      <span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="16" font-family="Manrope, sans-serif" font-weight="800" fill="#111">K</text></svg></span>
       <span class="label">KKBOX</span>
     </a>
     <a class="social-link ig" href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
