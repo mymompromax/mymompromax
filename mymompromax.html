@@ -11,225 +11,253 @@
     --text: #000000;
     --username: #510069;
     --name: #470064;
-    --icon-bg: rgba(0,0,0,0.06);
+    --icon-bg: #00000010;
+    --border: #00000022;
     --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  html, body {
-    height: 100%;
+  body {
     font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
-    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
   }
-  body {
+  .container {
+    width: 100%;
+    max-width: 430px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
+    min-height: 100vh;
   }
-  /* Full-screen banner */
+  @media (min-width: 768px) {
+    .container { max-width: 480px; }
+  }
+  /* Mobile-only background blur */
+  @media (max-width: 767px) {
+    .mobile-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .mobile-glow > div {
+      position: absolute;
+      inset: 0;
+    }
+    .mobile-glow .bg-white { background: #ffffff; }
+    .mobile-glow .blur {
+      background: transparent;
+      filter: blur(36px);
+      transform: scale(1.1);
+    }
+    .mobile-glow .overlay {
+      background: rgba(255,255,255,0.08);
+    }
+  }
+  /* Desktop card - no border, no shadow */
+  @media (min-width: 768px) {
+    .card {
+      position: relative;
+      z-index: 10;
+      margin-top: 50px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+  }
+  @media (max-width: 767px) {
+    .card { position: relative; z-index: 10; }
+  }
+  /* Banner image */
   .banner-wrap {
+    position: relative;
     width: 100%;
-    max-width: 640px;
-    aspect-ratio: 4/3;
     overflow: hidden;
-    border-radius: 16px;
+    aspect-ratio: 4/3;
+    max-height: 520px;
+    min-height: 300px;
   }
   .banner-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 50%;
     display: block;
   }
+  .banner-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.02) 10%,
+      rgba(255,255,255,0.08) 22%,
+      rgba(255,255,255,0.2) 36%,
+      rgba(255,255,255,0.38) 50%,
+      rgba(255,255,255,0.6) 63%,
+      rgba(255,255,255,0.8) 76%,
+      rgba(255,255,255,0.93) 88%,
+      rgba(255,255,255,1) 100%
+    );
+  }
+  /* Profile header */
   .profile {
-    margin-top: 16px;
-    margin-bottom: 20px;
+    padding: 1rem 1rem 1.25rem 1rem;
+    text-align: center;
   }
   .username {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--username);
-    margin-bottom: 6px;
-    letter-spacing: 0.02em;
+    letter-spacing: normal;
+    margin-bottom: 0.25rem;
   }
   .name {
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-size: 1.875rem;
     font-weight: 600;
     color: var(--name);
     font-family: var(--font-heading);
+    letter-spacing: -0.025em;
     margin-bottom: 0;
-    letter-spacing: -0.02em;
   }
-  /* Compact full-width buttons */
-  .button-row {
+  /* Top action buttons */
+  .actions-top {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 24px;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0 1rem;
   }
-  .action-btn {
-    display: flex;
+  .icon-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(0,0,0,0.12);
-    background: #ffffff;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: #ffffffd9;
     color: #000;
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: none;
     cursor: pointer;
-    transition: all 0.15s ease;
-    text-align: center;
+    transition: opacity 0.2s;
   }
-  .action-btn:hover {
-    background: #f5f5f5;
-    border-color: rgba(0,0,0,0.2);
-    transform: translateY(-1px);
-  }
-  .action-btn:active {
-    transform: scale(0.98);
-  }
-  .action-btn svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-  }
-  /* Featured label */
+  .icon-btn:hover { opacity: 0.9; }
+  .icon-btn svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* Featured section label */
   .featured-label {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 16px;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
   }
   .featured-line {
     flex: 1;
     height: 1px;
     background: #000;
-    opacity: 0.4;
   }
   .featured-text {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: #000;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     white-space: nowrap;
   }
-  /* Compact social icons */
+  /* Social icon row */
   .social-row {
     display: flex;
-    justify-content: center;
-    gap: 14px;
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 28px;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
   }
   .social-link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: none;
     background: var(--icon-bg);
     color: #000;
-    text-decoration: none;
-    transition: all 0.15s ease;
+    cursor: pointer;
+    transition: transform 0.2s;
+    flex-shrink: 0;
   }
-  .social-link:hover {
-    background: rgba(0,0,0,0.12);
-    transform: translateY(-2px);
-  }
-  .social-link svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: currentColor;
-  }
+  .social-link:hover { transform: translateY(-2px); }
+  .social-link svg { width: 1.5rem; height: 1.5rem; }
   .footer {
-    font-size: 0.7rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
     color: #666;
-    letter-spacing: 0.04em;
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <div class="banner-wrap">
-    <img src="https://cdn.keepinbio.com/uploads/89f47fd9-4ef7-4e34-ba6d-315e177f0f6c.webp" alt="MYMOMPROMAX">
+  <!-- Mobile background glow -->
+  <div class="mobile-glow" aria-hidden="true">
+    <div class="bg-white"></div>
+    <div class="blur"></div>
+    <div class="overlay"></div>
   </div>
 
-  <div class="profile">
-    <p class="username">@mymompromax</p>
-    <h1 class="name">MYMOMPROMAX</h1>
-  </div>
+  <div class="container">
+    <div class="card">
+      <div class="banner-wrap">
+        <img src="https://cdn.keepinbio.com/uploads/89f47fd9-4ef7-4e34-ba6d-315e177f0f6c.webp" alt="MYMOMPROMAX">
+        <div class="banner-gradient"></div>
+      </div>
 
-  <div class="button-row">
-    <a href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" class="action-btn" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="17.5" x2="17.51" y2="17.5"></line></svg>
-      Instagram
-    </a>
-    <a href="https://www.tiktok.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="action-btn" aria-label="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.3 8.3 0 0 0 4.86 1.55V7.15a4.85 4.85 0 0 1-1.09-.46z"></path></svg>
-      TikTok
-    </a>
-    <a href="https://open.spotify.com/artist/2m0451tauPLaN2WJ8m8IBs" target="_blank" rel="noopener noreferrer" class="action-btn" aria-label="Spotify">
-      <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
-      Spotify
-    </a>
-    <a href="https://soundcloud.com/mymompromax" target="_blank" rel="noopener noreferrer" class="action-btn" aria-label="SoundCloud">
-      <svg viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.05-.01 1.74-.78 1.68-1.81-.06-.82-.52-1.54-1.31-1.77-.26-.07-.41-.07-.41-.07s.07-.41.07-.56c0-1.57-1.27-2.84-2.84-2.84-.41 0-.81.09-1.18.27-.04-.12-.09-.24-.14-.35-.73-1.41-2.21-2.37-3.91-2.37-.78 0-1.49.22-2.1.58l-.62.37-.01 4.92 1.01-4.9zm-1.45-1.9C9.45 6.63 8.73 6.5 8 6.5c-2.21 0-4 1.79-4 4 0 .18.01.35.04.52A2.5 2.5 0 0 0 1.5 13.5c0 1.38 1.12 2.5 2.5 2.5h5.76V8.63c-.56-.69-.9-.85-1.65-.92v-1.5c0-1.1-.9-2-2-2-.8 0-1.49.47-1.82 1.16A.996.996 0 0 0 4 8c.55 0 1-.45 1-1 0-.28-.11-.53-.29-.71.27-.17.58-.29.91-.29.83 0 1.5.67 1.5 1.5v.37c.38-.09.78-.12 1.19-.08"></path></svg>
-      SoundCloud
-    </a>
-    <a href="https://www.youtube.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="action-btn" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A2.78 2.78 0 0 0 1 12.06a2.78 2.78 0 0 0 1.94 2A2.78 2.78 0 0 0 4.62 16 2.78 2.78 0 0 0 12 16s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 0-4a2.78 2.78 0 0 0-1.94-2z"></path><polyline points="9.75 15.02 15.5 11.75 9.75 8.48"></polyline></svg>
-      YouTube
-    </a>
-  </div>
+      <div class="profile">
+        <p class="username">@mymompromax</p>
+        <h1 class="name">MYMOMPROMAX</h1>
+      </div>
 
-  <div class="featured-label">
-    <span class="featured-line"></span>
-    <span class="featured-text">Featured</span>
-    <span class="featured-line"></span>
-  </div>
+      <div class="actions-top">
+        <button class="icon-btn" aria-label="Share">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+        </button>
+        <button class="icon-btn" aria-label="Contact">
+          <svg viewBox="0 0 24 24"><path d="M16 2v2"></path><path d="M17.915 22a6 6 0 0 0-12 0"></path><path d="M8 2v2"></path><circle cx="12" cy="12" r="4"></circle><rect x="3" y="4" width="18" height="18" rx="2"></rect></svg>
+        </button>
+      </div>
 
-  <div class="social-row">
-    <a href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="17.5" x2="17.51" y2="17.5"></line></svg>
-    </a>
-    <a href="https://www.tiktok.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.3 8.3 0 0 0 4.86 1.55V7.15a4.85 4.85 0 0 1-1.09-.46z"></path></svg>
-    </a>
-    <a href="https://open.spotify.com/artist/2m0451tauPLaN2WJ8m8IBs" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Spotify">
-      <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
-    </a>
-    <a href="https://soundcloud.com/mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="SoundCloud">
-      <svg viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.05-.01 1.74-.78 1.68-1.81-.06-.82-.52-1.54-1.31-1.77-.26-.07-.41-.07-.41-.07s.07-.41.07-.56c0-1.57-1.27-2.84-2.84-2.84-.41 0-.81.09-1.18.27-.04-.12-.09-.24-.14-.35-.73-1.41-2.21-2.37-3.91-2.37-.78 0-1.49.22-2.1.58l-.62.37-.01 4.92 1.01-4.9zm-1.45-1.9C9.45 6.63 8.73 6.5 8 6.5c-2.21 0-4 1.79-4 4 0 .18.01.35.04.52A2.5 2.5 0 0 0 1.5 13.5c0 1.38 1.12 2.5 2.5 2.5h5.76V8.63c-.56-.69-.9-.85-1.65-.92v-1.5c0-1.1-.9-2-2-2-.8 0-1.49.47-1.82 1.16A.996.996 0 0 0 4 8c.55 0 1-.45 1-1 0-.28-.11-.53-.29-.71.27-.17.58-.29.91-.29.83 0 1.5.67 1.5 1.5v.37c.38-.09.78-.12 1.19-.08"></path></svg>
-    </a>
-    <a href="https://www.youtube.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A2.78 2.78 0 0 0 1 12.06a2.78 2.78 0 0 0 1.94 2A2.78 2.78 0 0 0 4.62 16 2.78 2.78 0 0 0 12 16s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 0-4a2.78 2.78 0 0 0-1.94-2z"></path><polyline points="9.75 15.02 15.5 11.75 9.75 8.48"></polyline></svg>
-    </a>
-  </div>
+      <div class="featured-label">
+        <span class="featured-line"></span>
+        <span class="featured-text">Featured</span>
+        <span class="featured-line"></span>
+      </div>
 
-  <div class="footer">© 2026 MYMOMPROMAX</div>
+      <div class="social-row">
+        <a href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M20.445 5h-8.891A6.559 6.559 0 0 0 5 11.554v8.891A6.559 6.559 0 0 0 11.554 27h8.891a6.56 6.56 0 0 0 6.554-6.555v-8.891A6.557 6.557 0 0 0 20.445 5zm4.342 15.445a4.343 4.343 0 0 1-4.342 4.342h-8.891a4.341 4.341 0 0 1-4.341-4.342v-8.891a4.34 4.34 0 0 1 4.341-4.341h8.891a4.342 4.342 0 0 1 4.341 4.341l.001 8.891z"></path><path d="M16 10.312c-3.138 0-5.688 2.551-5.688 5.688s2.551 5.688 5.688 5.688 5.688-2.551 5.688-5.688-2.55-5.688-5.688-5.688zm0 9.163a3.475 3.475 0 1 1-.001-6.95 3.475 3.475 0 0 1 .001 6.95zM21.7 8.991a1.363 1.363 0 1 1-1.364 1.364c0-.752.51-1.364 1.364-1.364z"></path></svg>
+        </a>
+        <a href="https://www.tiktok.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.3 8.3 0 0 0 4.86 1.55V7.15a4.85 4.85 0 0 1-1.09-.46z"></path></svg>
+        </a>
+        <a href="https://open.spotify.com/artist/2m0451tauPLaN2WJ8m8IBs" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Spotify">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
+        </a>
+        <a href="https://soundcloud.com/mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="SoundCloud">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.05-.01 1.74-.78 1.68-1.81-.06-.82-.52-1.54-1.31-1.77-.26-.07-.41-.07-.41-.07s.07-.41.07-.56c0-1.57-1.27-2.84-2.84-2.84-.41 0-.81.09-1.18.27-.04-.12-.09-.24-.14-.35-.73-1.41-2.21-2.37-3.91-2.37-.78 0-1.49.22-2.1.58l-.62.37-.01 4.92 1.01-4.9zm-1.45-1.9C9.45 6.63 8.73 6.5 8 6.5c-2.21 0-4 1.79-4 4 0 .18.01.35.04.52A2.5 2.5 0 0 0 1.5 13.5c0 1.38 1.12 2.5 2.5 2.5h5.76V8.63c-.56-.69-.9-.85-1.65-.92v-1.5c0-1.1-.9-2-2-2-.8 0-1.49.47-1.82 1.16A.996.996 0 0 0 4 8c.55 0 1-.45 1-1 0-.28-.11-.53-.29-.71.27-.17.58-.29.91-.29.83 0 1.5.67 1.5 1.5v.37c.38-.09.78-.12 1.19-.08"></path></svg>
+        </a>
+        <a href="https://www.youtube.com/@mymompromax" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A2.78 2.78 0 0 0 1 12.06a2.78 2.78 0 0 0 1.94 2A2.78 2.78 0 0 0 4.62 16 2.78 2.78 0 0 0 12 16s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0 0-4a2.78 2.78 0 0 0-1.94-2z"></path><polyline points="9.75 15.02 15.5 11.75 9.75 8.48"></polyline></svg>
+        </a>
+      </div>
+
+      <div class="footer">© 2026 MYMOMPROMAX</div>
+    </div>
+  </div>
 
 </body>
 </html>
