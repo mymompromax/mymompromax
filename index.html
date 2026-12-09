@@ -79,9 +79,9 @@
   }
   .banner-wrap {
     position: absolute;
-    top: -20vw;
+    top: -17vw;
     left: 50%;
-    width: 70%;
+    width: 60%;
     transform: translateX(-50%);
     z-index: 0;
   }
@@ -177,94 +177,98 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .social-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 34px 32px;
+  /* Widgets below the published banner: same purple palette only */
+  .widgets {
     width: 100%;
-    max-width: 720px;
-    padding: 8px 16px 0;
-    margin-bottom: 36px;
-  }
-  .social-link {
-    width: 84px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--icon);
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    transition: translate 0.35s ease;
-  }
-  .social-link:nth-child(1) { animation-delay: 0.04s; }
-  .social-link:nth-child(2) { animation-delay: 0.1s; }
-  .social-link:nth-child(3) { animation-delay: 0.16s; }
-  .social-link:nth-child(4) { animation-delay: 0.22s; }
-  .social-link:nth-child(5) { animation-delay: 0.28s; }
-  .social-link:nth-child(6) { animation-delay: 0.34s; }
-  .social-link:nth-child(7) { animation-delay: 0.4s; }
-  .social-link:nth-child(8) { animation-delay: 0.46s; }
-  .social-link:nth-child(9) { animation-delay: 0.52s; }
-  .social-link:nth-child(10) { animation-delay: 0.58s; }
-  .social-link:nth-child(11) { animation-delay: 0.64s; }
-  .social-link:nth-child(12) { animation-delay: 0.7s; }
-  .social-link:nth-child(13) { animation-delay: 0.76s; }
-  .social-link:nth-child(14) { animation-delay: 0.82s; }
-  .social-link:nth-child(15) { animation-delay: 0.88s; }
-  .social-link:hover { translate: 0 -8px; }
-  .bubble {
-    width: auto;
-    height: auto;
-    background: transparent;
-    border: none;
+    max-width: 460px;
+    padding: 2px 22px 0;
+    margin-bottom: 26px;
     display: grid;
-    place-items: center;
-    color: var(--icon);
+    gap: 10px;
   }
-  .bubble svg {
-    width: 32px;
-    height: 32px;
-    display: block;
-    stroke-width: 2.4;
-    animation: float 3.8s ease-in-out infinite;
-    transition: scale 0.35s ease;
+  .widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 15px;
+    border-radius: 16px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transition: background 0.2s ease, translate 0.2s ease;
   }
-  .social-link:nth-child(odd) .bubble svg { animation-delay: 0.6s; }
-  .social-link:hover .bubble svg {
-    animation-play-state: paused;
-    scale: 1.14;
+  .widget:hover { background: var(--pill-hover); translate: 0 -2px; }
+  .widget:focus-visible, .chip:focus-visible, .follow-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .widget-icon {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: var(--pill-hover);
+    color: var(--pill-ink);
   }
+  .widget-icon svg { width: 21px; height: 21px; display: block; }
+  .widget-arrow { margin-left: auto; color: var(--accent); font-size: 1rem; }
+  .widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .chip {
+    display: flex; align-items: center; gap: 9px;
+    min-height: 48px; padding: 9px 12px;
+    border-radius: 14px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.86rem; font-weight: 700; text-align: left;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transition: background 0.2s ease, translate 0.2s ease;
+  }
+  .chip:hover { background: var(--pill-hover); translate: 0 -2px; }
+  .chip-icon { display: grid; place-items: center; color: var(--pill-ink); flex: 0 0 auto; }
+  .chip-icon svg { width: 19px; height: 19px; display: block; }
+  .follow-label { margin-top: 4px; }
+  .follow-row {
+    display: flex; justify-content: center; gap: 30px;
+    width: 100%; padding: 4px 16px 0; margin-bottom: 30px;
+  }
+  .follow-link {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    text-decoration: none; color: var(--ink);
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .follow-bubble {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--pill-bg); border: 1px solid var(--pill-border);
+    color: var(--pill-ink);
+    transition: background 0.2s ease, translate 0.2s ease;
+  }
+  .follow-link:hover .follow-bubble { background: var(--pill-hover); translate: 0 -3px; }
+  .follow-bubble svg { width: 23px; height: 23px; display: block; }
+  .follow-name { font-size: 0.7rem; font-weight: 700; color: var(--label); }
   @keyframes rise {
-    from { opacity: 0; translate: 0 18px; }
+    from { opacity: 0; translate: 0 14px; }
     to { opacity: 1; translate: 0 0; }
   }
-  @keyframes float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -5px; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .social-link, .bubble svg { animation: none; }
+    .widget, .chip, .follow-link { animation: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
   @media (max-aspect-ratio: 2/3) {
     .banner-wrap {
-      width: 104%;
-      top: -30vw;
+      width: 90%;
+      top: -26vw;
     }
     .sheet {
-      padding-top: 38vw;
+      padding-top: 33vw;
     }
     .stage::after {
-      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.18) 18vw, rgba(var(--fade), 0.78) 36vw, var(--bg) 50vw);
+      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.18) 16vw, rgba(var(--fade), 0.78) 31vw, var(--bg) 43vw);
     }
-  }
-  .label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--label);
-    line-height: 1.15;
   }
   .footer {
     margin-top: auto;
@@ -304,72 +308,77 @@
     <span class="featured-line"></span>
   </div>
 
-  <div class="social-row">
-    <a class="social-link sp" href="https://open.spotify.com/artist/2m0451tauPLaN2WJ8m8IBs" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 16.1c-.3.45-.9.6-1.35.3-2.7-1.65-6.1-2-10.1-1.1-.5.12-.95-.18-1.07-.66-.12-.48.18-.93.66-1.05 4.5-.98 8.35-.55 11.5 1.25.45.27.6.87.36 1.26zm1.35-3.05c-.38.55-1.05.72-1.6.35-3.1-1.9-7.8-2.45-11.45-1.34-.6.18-1.22-.16-1.4-.74-.18-.58.16-1.2.74-1.38 4.2-1.27 9.4-.65 12.95 1.52.55.32.72 1.04.36 1.59zm.12-3.15C15.5 7.7 9.2 7.5 5.7 8.55c-.68.2-1.4-.18-1.6-.86-.2-.68.18-1.4.86-1.6 4.05-1.22 10.75-.98 15 1.7.62.37.82 1.16.46 1.78-.36.6-1.16.8-1.75.43z"></path></svg></span>
-      <span class="label">Spotify</span>
-    </a>
-    <a class="social-link ap" href="https://music.apple.com/us/artist/mymompromax/6840026526" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.4l9.2-2.1v11.2"></path><circle cx="6.6" cy="18.2" r="2.4" fill="currentColor" stroke="none"></circle><circle cx="15.8" cy="15.5" r="2.4" fill="currentColor" stroke="none"></circle></svg></span>
-      <span class="label">Apple Music</span>
-    </a>
-    <a class="social-link yt" href="https://www.youtube.com/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5V8.9l6 3.3-6 3.3z"></path></svg></span>
-      <span class="label">YouTube</span>
-    </a>
-    <a class="social-link az" href="https://music.amazon.com/artists/B0HSS7V5ZK" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5c2.4 2.2 5 3.2 7.5 3.2s5.1-1 7.5-3.2"></path><path d="M16.4 13.6l3 .5-1.7 2.2"></path></svg></span>
-      <span class="label">Amazon</span>
-    </a>
-    <a class="social-link dz" href="https://www.deezer.com/artist/429695491" target="_blank" rel="noopener noreferrer" aria-label="Deezer">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5.5" width="16" height="2.3" rx="1"></rect><rect x="7" y="10.8" width="13" height="2.3" rx="1"></rect><rect x="10" y="16.1" width="10" height="2.3" rx="1"></rect></svg></span>
-      <span class="label">Deezer</span>
-    </a>
-    <a class="social-link td" href="https://tidal.com/artist/mymompromax/90688001" target="_blank" rel="noopener noreferrer" aria-label="TIDAL">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l3.6 3.6L12 10.4 8.4 6.8 12 3.2zm-5.2 8.4L10.4 15.2 6.8 18.8 3.2 15.2 6.8 11.6zm10.4 0l3.6 3.6-3.6 3.6-3.6-3.6 3.6-3.6z"></path></svg></span>
-      <span class="label">TIDAL</span>
-    </a>
-    <a class="social-link sc" href="https://soundcloud.com/mymompromax" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.6" y="13.2" width="1.5" height="4.2" rx="0.4"></rect><rect x="3.8" y="11.4" width="1.5" height="6" rx="0.4"></rect><rect x="6" y="9.4" width="1.5" height="8" rx="0.4"></rect><rect x="8.2" y="7.2" width="1.5" height="10.2" rx="0.4"></rect><rect x="10.4" y="5.4" width="1.5" height="12" rx="0.4"></rect><path d="M13.4 8.6a4.2 4.2 0 0 1 6.5 3.5 3.1 3.1 0 0 1-2.4 3h-4.1V8.6z"></path></svg></span>
-      <span class="label">SoundCloud</span>
-    </a>
-    <a class="social-link bp" href="https://www.boomplay.com/artists/EQL6Z_hTLUzBUP6_7JLchYjT" target="_blank" rel="noopener noreferrer" aria-label="Boomplay">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8v12.4l10-6.2L8 5.8z"></path></svg></span>
-      <span class="label">Boomplay</span>
-    </a>
-    <a class="social-link ah" href="https://play.anghami.com/artist/30969076" target="_blank" rel="noopener noreferrer" aria-label="Anghami">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 14.5c1.2-2.4 2.6-4.2 4-5.4 1.2 2 2.2 4.4 2.8 7.2 1.2-3.4 2.6-6 4.2-7.8 1.6 2.2 2.8 5 3.6 8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>
-      <span class="label">Anghami</span>
-    </a>
-    <a class="social-link ih" href="https://www.iheart.com/artist/mymompromax-53321953/" target="_blank" rel="noopener noreferrer" aria-label="iHeart">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-6.6-4.1-6.6-8.8C5.4 8.4 7.1 6.8 9.1 6.8c1.2 0 2.2.6 2.9 1.5.7-.9 1.7-1.5 2.9-1.5 2 0 3.7 1.6 3.7 4.4C18.6 15.9 12 20 12 20z"></path></svg></span>
-      <span class="label">iHeart</span>
-    </a>
-    <a class="social-link qb" href="https://www.qobuz.com/no-en/interpreter/mymompromax/37019400" target="_blank" rel="noopener noreferrer" aria-label="Qobuz">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="12" r="5.2"></circle><path d="M14.6 15.6L18 19" stroke-linecap="round"></path></svg></span>
-      <span class="label">Qobuz</span>
-    </a>
-    <a class="social-link kk" href="https://www.kkbox.com/tw/en/artist/PZFWO0Yg4cM7sKJIyu" target="_blank" rel="noopener noreferrer" aria-label="KKBOX">
-      <span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="16" font-family="Manrope, sans-serif" font-weight="800" fill="currentColor">K</text></svg></span>
-      <span class="label">KKBOX</span>
-    </a>
-    <a class="social-link ig" href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></span>
-      <span class="label">Instagram</span>
-    </a>
-    <a class="social-link tt" href="https://www.tiktok.com/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-      <span class="bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.01-.48z"></path></svg></span>
-      <span class="label">TikTok</span>
-    </a>
-    <a class="social-link th" href="https://www.threads.net/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="Threads">
-      <span class="bubble"><svg viewBox="0 0 976.98 1082" fill="currentColor" aria-hidden="true"><path d="M770.35,500.35c-1.35-156.85-86.39-251.37-230.02-251.37-95.87,0-176.5,43.36-218.85,112.47l92.82,64.71c24.05-37.94,57.25-69.45,118.23-69.45,68.77,0,104.34,38.28,114.5,109.42-33.2-5.08-66.4-7.79-100.61-7.79-185.65,0-273.05,84.02-273.05,195.13s87.4,179.55,216.14,179.55c141.27,0,225.62-95.19,260.18-213.09,35.91,16.26,60.64,54.2,60.64,111.12,0,152.45-175.82,235.45-324.88,235.45-219.86,0-363.5-144.32-363.5-379.08,0-287.62,190.05-471.91,445.48-471.91,171.42,0,256.11,75.21,313.7,176.16l94.86-66.4C913.31,94.5,773.4,1,563.36,1,228.65,1,1,238.48,1,583.01c0,315.06,222.91,497.99,488.51,497.99,219.52,0,441.42-128.05,441.42-347.24,0-114.5-65.72-190.39-160.58-233.41h0ZM485.44,718.85c-48.44,0-91.13-23.04-91.13-65.38,0-66.74,81.98-87.06,162.27-87.06,30.49,0,60.3,2.03,86.72,7.79-18.97,86.72-75.21,144.66-157.87,144.66h0Z"></path></svg></span>
-      <span class="label">Threads</span>
-    </a>
+  <div class="widgets">
+      <a class="widget" href="https://open.spotify.com/artist/2m0451tauPLaN2WJ8m8IBs" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+        <span class="widget-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 16.1c-.3.45-.9.6-1.35.3-2.7-1.65-6.1-2-10.1-1.1-.5.12-.95-.18-1.07-.66-.12-.48.18-.93.66-1.05 4.5-.98 8.35-.55 11.5 1.25.45.27.6.87.36 1.26zm1.35-3.05c-.38.55-1.05.72-1.6.35-3.1-1.9-7.8-2.45-11.45-1.34-.6.18-1.22-.16-1.4-.74-.18-.58.16-1.2.74-1.38 4.2-1.27 9.4-.65 12.95 1.52.55.32.72 1.04.36 1.59zm.12-3.15C15.5 7.7 9.2 7.5 5.7 8.55c-.68.2-1.4-.18-1.6-.86-.2-.68.18-1.4.86-1.6 4.05-1.22 10.75-.98 15 1.7.62.37.82 1.16.46 1.78-.36.6-1.16.8-1.75.43z"></path></svg></span>
+        <span class="widget-name">Spotify</span>
+        <span class="widget-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="widget" href="https://music.apple.com/us/artist/mymompromax/6840026526" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">
+        <span class="widget-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.4l9.2-2.1v11.2"></path><circle cx="6.6" cy="18.2" r="2.4" fill="currentColor" stroke="none"></circle><circle cx="15.8" cy="15.5" r="2.4" fill="currentColor" stroke="none"></circle></svg></span>
+        <span class="widget-name">Apple Music</span>
+        <span class="widget-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="widget" href="https://www.youtube.com/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <span class="widget-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5V8.9l6 3.3-6 3.3z"></path></svg></span>
+        <span class="widget-name">YouTube</span>
+        <span class="widget-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="widget" href="https://music.amazon.com/artists/B0HSS7V5ZK" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music">
+        <span class="widget-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5c2.4 2.2 5 3.2 7.5 3.2s5.1-1 7.5-3.2"></path><path d="M16.4 13.6l3 .5-1.7 2.2"></path></svg></span>
+        <span class="widget-name">Amazon</span>
+        <span class="widget-arrow" aria-hidden="true">→</span>
+      </a>
+    <div class="widget-grid">
+      <a class="chip" href="https://www.deezer.com/artist/429695491" target="_blank" rel="noopener noreferrer" aria-label="Deezer">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5.5" width="16" height="2.3" rx="1"></rect><rect x="7" y="10.8" width="13" height="2.3" rx="1"></rect><rect x="10" y="16.1" width="10" height="2.3" rx="1"></rect></svg></span><span>Deezer</span>
+      </a>
+      <a class="chip" href="https://tidal.com/artist/mymompromax/90688001" target="_blank" rel="noopener noreferrer" aria-label="TIDAL">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l3.6 3.6L12 10.4 8.4 6.8 12 3.2zm-5.2 8.4L10.4 15.2 6.8 18.8 3.2 15.2 6.8 11.6zm10.4 0l3.6 3.6-3.6 3.6-3.6-3.6 3.6-3.6z"></path></svg></span><span>TIDAL</span>
+      </a>
+      <a class="chip" href="https://soundcloud.com/mymompromax" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.6" y="13.2" width="1.5" height="4.2" rx="0.4"></rect><rect x="3.8" y="11.4" width="1.5" height="6" rx="0.4"></rect><rect x="6" y="9.4" width="1.5" height="8" rx="0.4"></rect><rect x="8.2" y="7.2" width="1.5" height="10.2" rx="0.4"></rect><rect x="10.4" y="5.4" width="1.5" height="12" rx="0.4"></rect><path d="M13.4 8.6a4.2 4.2 0 0 1 6.5 3.5 3.1 3.1 0 0 1-2.4 3h-4.1V8.6z"></path></svg></span><span>SoundCloud</span>
+      </a>
+      <a class="chip" href="https://www.boomplay.com/artists/EQL6Z_hTLUzBUP6_7JLchYjT" target="_blank" rel="noopener noreferrer" aria-label="Boomplay">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8v12.4l10-6.2L8 5.8z"></path></svg></span><span>Boomplay</span>
+      </a>
+      <a class="chip" href="https://play.anghami.com/artist/30969076" target="_blank" rel="noopener noreferrer" aria-label="Anghami">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 14.5c1.2-2.4 2.6-4.2 4-5.4 1.2 2 2.2 4.4 2.8 7.2 1.2-3.4 2.6-6 4.2-7.8 1.6 2.2 2.8 5 3.6 8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span><span>Anghami</span>
+      </a>
+      <a class="chip" href="https://www.iheart.com/artist/mymompromax-53321953/" target="_blank" rel="noopener noreferrer" aria-label="iHeart">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-6.6-4.1-6.6-8.8C5.4 8.4 7.1 6.8 9.1 6.8c1.2 0 2.2.6 2.9 1.5.7-.9 1.7-1.5 2.9-1.5 2 0 3.7 1.6 3.7 4.4C18.6 15.9 12 20 12 20z"></path></svg></span><span>iHeart</span>
+      </a>
+      <a class="chip" href="https://www.qobuz.com/no-en/interpreter/mymompromax/37019400" target="_blank" rel="noopener noreferrer" aria-label="Qobuz">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="12" r="5.2"></circle><path d="M14.6 15.6L18 19" stroke-linecap="round"></path></svg></span><span>Qobuz</span>
+      </a>
+      <a class="chip" href="https://www.kkbox.com/tw/en/artist/PZFWO0Yg4cM7sKJIyu" target="_blank" rel="noopener noreferrer" aria-label="KKBOX">
+        <span class="chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="16" font-family="Manrope, sans-serif" font-weight="800" fill="currentColor">K</text></svg></span><span>KKBOX</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="featured-label follow-label">
+    <span class="featured-line"></span>
+    <span class="featured-text">Follow</span>
+    <span class="featured-line"></span>
+  </div>
+
+  <div class="follow-row">
+      <a class="follow-link" href="https://instagram.com/mymompromax" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <span class="follow-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></span><span class="follow-name">Instagram</span>
+      </a>
+      <a class="follow-link" href="https://www.tiktok.com/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <span class="follow-bubble"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.05a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.01-.48z"></path></svg></span><span class="follow-name">TikTok</span>
+      </a>
+      <a class="follow-link" href="https://www.threads.net/@mymompromax" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+        <span class="follow-bubble"><svg viewBox="0 0 976.98 1082" fill="currentColor" aria-hidden="true"><path d="M770.35,500.35c-1.35-156.85-86.39-251.37-230.02-251.37-95.87,0-176.5,43.36-218.85,112.47l92.82,64.71c24.05-37.94,57.25-69.45,118.23-69.45,68.77,0,104.34,38.28,114.5,109.42-33.2-5.08-66.4-7.79-100.61-7.79-185.65,0-273.05,84.02-273.05,195.13s87.4,179.55,216.14,179.55c141.27,0,225.62-95.19,260.18-213.09,35.91,16.26,60.64,54.2,60.64,111.12,0,152.45-175.82,235.45-324.88,235.45-219.86,0-363.5-144.32-363.5-379.08,0-287.62,190.05-471.91,445.48-471.91,171.42,0,256.11,75.21,313.7,176.16l94.86-66.4C913.31,94.5,773.4,1,563.36,1,228.65,1,1,238.48,1,583.01c0,315.06,222.91,497.99,488.51,497.99,219.52,0,441.42-128.05,441.42-347.24,0-114.5-65.72-190.39-160.58-233.41h0ZM485.44,718.85c-48.44,0-91.13-23.04-91.13-65.38,0-66.74,81.98-87.06,162.27-87.06,30.49,0,60.3,2.03,86.72,7.79-18.97,86.72-75.21,144.66-157.87,144.66h0Z"></path></svg></span><span class="follow-name">Threads</span>
+      </a>
+  </div>
   </div>
   </div>
   </div>
 
-  <div class="footer">Â© 2026 MYMOMPROMAX</div>
+  <div class="footer">© 2026 MYMOMPROMAX</div>
 
 <script>
   document.getElementById("shareBtn").addEventListener("click", async function () {
