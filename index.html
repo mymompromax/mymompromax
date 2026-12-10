@@ -27,6 +27,8 @@
     --pill-border: #e4d7ee;
     --pill-ink: #4c1d95;
     --pill-hover: #f6f0fa;
+    --bar-bg: rgba(250, 247, 251, 0.82);
+    --bar-line: rgba(58, 33, 72, 0.08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -44,6 +46,8 @@
       --pill-border: #4a3260;
       --pill-ink: #e9d5ff;
       --pill-hover: #321c44;
+      --bar-bg: rgba(18, 10, 22, 0.78);
+      --bar-line: rgba(243, 232, 248, 0.12);
     }
   }
   html, body {
@@ -106,19 +110,87 @@
     margin: 8px 0 14px;
     padding: 0 20px;
   }
-  .username {
+  /* Invisible layout placeholders mark the hero spot; the real texts live in the fixed top bar */
+  .ph-user {
+    visibility: hidden;
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     color: var(--accent);
   }
-  .name {
+  .ph-name {
+    visibility: hidden;
     margin-top: 2px;
     font-size: clamp(1.7rem, 6vw, 2.6rem);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.05;
     color: var(--name);
+  }
+  /* One fixed top bar holds the only copy of both texts.
+     At scroll top they sit large in the hero spot; scrolling shrinks them into the bar,
+     and the frosted background fades in with the same motion. No swap, no second drop. */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .bar-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45px;
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--bar-line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+  .mastrow {
+    position: relative;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    animation: fadein 0.6s ease backwards;
+  }
+  .m-name {
+    font-size: clamp(0.86rem, 4vw, 1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--name);
+    white-space: nowrap;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .m-dot {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0;
+    will-change: opacity;
+  }
+  .m-user {
+    font-size: clamp(0.74rem, 3.4vw, 0.82rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--accent);
+    white-space: nowrap;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  @keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   .actions-top {
     display: flex;
@@ -255,7 +327,7 @@
     to { opacity: 1; translate: 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .widget, .chip, .follow-link { animation: none; }
+    .widget, .chip, .follow-link, .mastrow { animation: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
   @media (max-aspect-ratio: 2/3) {
@@ -282,6 +354,15 @@
 </head>
 <body>
 
+  <header class="topbar">
+    <div class="bar-bg" id="barBg"></div>
+    <div class="mastrow">
+      <h1 class="m-name" id="mName">MYMOMPROMAX</h1>
+      <span class="m-dot" id="mDot" aria-hidden="true">&middot;</span>
+      <span class="m-user" id="mUser">@mymompromax</span>
+    </div>
+  </header>
+
   <div class="stage">
   <div class="banner-wrap">
     <img src="logo.png" alt="">
@@ -289,9 +370,9 @@
   </div>
 
   <div class="sheet">
-  <div class="profile">
-    <p class="username">@mymompromax</p>
-    <h1 class="name">MYMOMPROMAX</h1>
+  <div class="profile" aria-hidden="true">
+    <p class="ph-user">@mymompromax</p>
+    <p class="ph-name">MYMOMPROMAX</p>
   </div>
 
   <div class="actions-top">
@@ -302,7 +383,7 @@
   </div>
   <p class="toast" id="toast" aria-live="polite"></p>
 
-  <div class="featured-label">
+  <div class="featured-label" id="listen">
     <span class="featured-line"></span>
     <span class="featured-text">Listen</span>
     <span class="featured-line"></span>
@@ -381,6 +462,115 @@
   <div class="footer">© 2026 MYMOMPROMAX</div>
 
 <script>
+  (function () {
+    var nameEl = document.getElementById("mName");
+    var userEl = document.getElementById("mUser");
+    var dotEl = document.getElementById("mDot");
+    var barBg = document.getElementById("barBg");
+    var phName = document.querySelector(".ph-name");
+    var phUser = document.querySelector(".ph-user");
+    if (!nameEl || !userEl || !barBg || !phName || !phUser) return;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var MORPH_DISTANCE = 130;
+    var ticking = false;
+    var cache = null;
+
+    function docCenter(el) {
+      var x = 0;
+      var y = 0;
+      var node = el;
+      while (node) {
+        x += node.offsetLeft || 0;
+        y += node.offsetTop || 0;
+        node = node.offsetParent;
+      }
+      return { cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2 };
+    }
+
+    function rectCenter(el) {
+      var r = el.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    }
+
+    function measure() {
+      nameEl.style.transform = "";
+      userEl.style.transform = "";
+      var nHero = docCenter(phName);
+      var uHero = docCenter(phUser);
+      var nBar = rectCenter(nameEl);
+      var uBar = rectCenter(userEl);
+      cache = {
+        name: {
+          hx: nHero.cx, hy: nHero.cy, bx: nBar.cx, by: nBar.cy,
+          s: parseFloat(getComputedStyle(phName).fontSize) / parseFloat(getComputedStyle(nameEl).fontSize)
+        },
+        user: {
+          hx: uHero.cx, hy: uHero.cy, bx: uBar.cx, by: uBar.cy,
+          s: parseFloat(getComputedStyle(phUser).fontSize) / parseFloat(getComputedStyle(userEl).fontSize)
+        }
+      };
+    }
+
+    function place(el, c, p, lift) {
+      if (p >= 1) {
+        if (el.style.transform) el.style.transform = "";
+        return;
+      }
+      var heroCy = c.hy - window.scrollY;
+      var px = 1 - (1 - p) * (1 - p);
+      var vx = c.hx + (c.bx - c.hx) * px;
+      var vy = heroCy + (c.by - heroCy) * p - Math.sin(p * Math.PI) * lift;
+      var scale = c.s + (1 - c.s) * p;
+      el.style.transform =
+        "translate3d(" + (vx - c.bx).toFixed(2) + "px," + (vy - c.by).toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
+    }
+
+    function applyMorph() {
+      ticking = false;
+      if (!cache) measure();
+      var p;
+      if (reduceMotion) {
+        p = window.scrollY > 60 ? 1 : 0;
+      } else {
+        p = window.scrollY / MORPH_DISTANCE;
+        if (p > 1) p = 1;
+        if (p < 0) p = 0;
+      }
+      place(nameEl, cache.name, p, 0);
+      place(userEl, cache.user, p, 12);
+      var q = (p - 0.45) / 0.55;
+      if (q < 0) q = 0;
+      if (q > 1) q = 1;
+      var e = q * q * (3 - 2 * q);
+      barBg.style.opacity = e.toFixed(3);
+      barBg.style.transform = "translateY(" + ((1 - e) * -16).toFixed(2) + "px)";
+      if (dotEl) dotEl.style.opacity = e.toFixed(3);
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyMorph);
+      }
+    }
+
+    function onResize() {
+      cache = null;
+      applyMorph();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    measure();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        cache = null;
+        applyMorph();
+      });
+    }
+    applyMorph();
+  })();
+
   document.getElementById("shareBtn").addEventListener("click", async function () {
     var url = location.href.split("?")[0];
     var toast = document.getElementById("toast");
