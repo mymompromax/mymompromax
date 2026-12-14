@@ -93,6 +93,8 @@
     width: 100%;
     height: auto;
     display: block;
+    animation: fadein 1.2s ease-out 0.15s backwards;
+    will-change: opacity;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -327,7 +329,7 @@
     to { opacity: 1; translate: 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .widget, .chip, .follow-link, .mastrow { animation: none; }
+    .widget, .chip, .follow-link, .mastrow, .banner-wrap img { animation: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
   @media (max-aspect-ratio: 2/3) {
