@@ -9,6 +9,7 @@
 <title>MYMOMPROMAX</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -458,7 +459,7 @@
 
   <div class="stage">
   <div class="banner-wrap">
-    <img src="logo.png" alt="">
+    <img src="logo.png" alt="" width="1024" height="1024" decoding="async">
     <div class="banner-gradient"></div>
   </div>
 
@@ -562,6 +563,7 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ticking = false;
     var cache = null;
+    var room = 0;
 
     function docCenter(el) {
       var x = 0;
@@ -613,11 +615,14 @@
         "translate3d(" + (vx - c.bx).toFixed(2) + "px," + (vy - c.by).toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
     }
 
-    function morphDistance() {
+    function updateRoom() {
       var el = document.scrollingElement || document.documentElement;
-      var room = Math.max(0, el.scrollHeight - window.innerHeight);
+      room = Math.max(0, el.scrollHeight - window.innerHeight);
+    }
+
+    function morphDistance() {
       if (room < 1) return 1;
-      return Math.min(130, room);
+      return room < 130 ? room : 130;
     }
 
     function applyMorph() {
@@ -645,9 +650,6 @@
     var scrollTimer = 0;
     var scrolling = false;
     function onScroll() {
-      var room = document.scrollingElement
-        ? document.scrollingElement.scrollHeight - window.innerHeight
-        : 0;
       var past = room > 130 && window.scrollY > 130;
       if (past) {
         if (!scrolling) {
@@ -672,6 +674,7 @@
 
     function onResize() {
       cache = null;
+      updateRoom();
       applyMorph();
     }
 
@@ -699,12 +702,12 @@
         placeShare();
       });
     }
+    updateRoom();
     measure();
     placeShare();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
-        cache = null;
-        applyMorph();
+        onResize();
         placeShare();
       });
     }
