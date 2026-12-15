@@ -29,6 +29,7 @@
     --pill-hover: #f6f0fa;
     --bar-bg: rgba(250, 247, 251, 0.82);
     --bar-line: rgba(58, 33, 72, 0.08);
+    --title-glow: rgba(59, 7, 100, 0.28);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -48,6 +49,7 @@
       --pill-hover: #321c44;
       --bar-bg: rgba(18, 10, 22, 0.78);
       --bar-line: rgba(243, 232, 248, 0.12);
+      --title-glow: rgba(255, 255, 255, 0.45);
     }
   }
   html, body {
@@ -128,8 +130,8 @@
     font-weight: 300;
     letter-spacing: -0.04em;
     line-height: 1.05;
-    color: #ffffff;
-    -webkit-text-stroke: 0.15px #ffffff;
+    color: var(--name);
+    -webkit-text-stroke: 0.15px var(--name);
   }
   /* One fixed top bar holds the only copy of both texts.
      At scroll top they sit large in the hero spot; scrolling shrinks them into the bar,
@@ -171,9 +173,9 @@
     font-weight: 300;
     letter-spacing: -0.02em;
     line-height: 1;
-    color: #ffffff;
-    -webkit-text-stroke: 0.15px #ffffff;
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
+    color: var(--name);
+    -webkit-text-stroke: 0.15px var(--name);
+    filter: drop-shadow(0 0 5px var(--title-glow));
     white-space: nowrap;
     transform-origin: center center;
     will-change: transform;
