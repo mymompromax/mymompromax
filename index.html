@@ -211,7 +211,7 @@
     line-height: 1;
     color: var(--name);
     -webkit-text-stroke: 0.15px var(--name);
-    filter: drop-shadow(0 0 5px var(--title-glow));
+    text-shadow: 0 0 5px var(--title-glow);
     white-space: nowrap;
     transform-origin: center center;
   }
@@ -560,7 +560,6 @@
     var phUser = document.querySelector(".ph-user");
     if (!nameEl || !userEl || !barBg || !phName || !phUser) return;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var MORPH_DISTANCE = 130;
     var ticking = false;
     var cache = null;
 
@@ -606,12 +605,19 @@
         return;
       }
       var heroCy = c.hy - window.scrollY;
-      var px = 1 - (1 - p) * (1 - p);
-      var vx = c.hx + (c.bx - c.hx) * px;
-      var vy = heroCy + (c.by - heroCy) * p - Math.sin(p * Math.PI) * lift;
-      var scale = c.s + (1 - c.s) * p;
+      var t = p * p * (3 - 2 * p);
+      var vx = c.hx + (c.bx - c.hx) * t;
+      var vy = heroCy + (c.by - heroCy) * t - Math.sin(t * Math.PI) * lift;
+      var scale = c.s + (1 - c.s) * t;
       el.style.transform =
         "translate3d(" + (vx - c.bx).toFixed(2) + "px," + (vy - c.by).toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
+    }
+
+    function morphDistance() {
+      var el = document.scrollingElement || document.documentElement;
+      var room = Math.max(0, el.scrollHeight - window.innerHeight);
+      if (room < 1) return 1;
+      return Math.min(130, room);
     }
 
     function applyMorph() {
@@ -621,7 +627,7 @@
       if (reduceMotion) {
         p = window.scrollY > 60 ? 1 : 0;
       } else {
-        p = window.scrollY / MORPH_DISTANCE;
+        p = window.scrollY / morphDistance();
         if (p > 1) p = 1;
         if (p < 0) p = 0;
       }
@@ -639,15 +645,25 @@
     var scrollTimer = 0;
     var scrolling = false;
     function onScroll() {
-      if (!scrolling) {
-        scrolling = true;
-        document.documentElement.classList.add("is-scrolling");
-      }
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () {
+      var room = document.scrollingElement
+        ? document.scrollingElement.scrollHeight - window.innerHeight
+        : 0;
+      var past = room > 130 && window.scrollY > 130;
+      if (past) {
+        if (!scrolling) {
+          scrolling = true;
+          document.documentElement.classList.add("is-scrolling");
+        }
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          scrolling = false;
+          document.documentElement.classList.remove("is-scrolling");
+        }, 140);
+      } else if (scrolling) {
         scrolling = false;
+        clearTimeout(scrollTimer);
         document.documentElement.classList.remove("is-scrolling");
-      }, 140);
+      }
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(applyMorph);
@@ -676,6 +692,13 @@
       onResize();
       placeShare();
     });
+    var logo = document.querySelector(".banner-wrap img");
+    if (logo && !logo.complete) {
+      logo.addEventListener("load", function () {
+        onResize();
+        placeShare();
+      });
+    }
     measure();
     placeShare();
     if (document.fonts && document.fonts.ready) {
