@@ -130,6 +130,7 @@
     background: var(--pill-bg);
     color: var(--ink);
     box-shadow: var(--pill-shadow);
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     display: grid;
     place-items: center;
@@ -315,7 +316,8 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     text-align: left;
-    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .widget:hover { background: var(--pill-hover); translate: 0 -2px; }
@@ -344,7 +346,8 @@
     color: var(--ink);
     text-decoration: none;
     font-size: 0.86rem; font-weight: 600; letter-spacing: 0.01em; text-align: left;
-    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .chip:hover { background: var(--pill-hover); translate: 0 -2px; }
@@ -389,6 +392,8 @@
     box-shadow: var(--pill-shadow);
     color: var(--ink);
     text-decoration: none;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transition: translate 0.2s ease, background 0.2s ease;
   }
   .social:hover { translate: 0 -2px; background: var(--pill-hover); }
@@ -401,6 +406,14 @@
   }
   @media (prefers-color-scheme: dark) {
     .social.th { color: #e7d8f6; }
+  }
+  /* The rows keep their frost. While a finger is moving, the phone skips
+     redrawing that blur and paints the same fill. The frost returns when the finger stops. */
+  html.is-scrolling .widget,
+  html.is-scrolling .chip,
+  html.is-scrolling .social {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   @keyframes rise {
     from { opacity: 0; translate: 0 14px; }
@@ -623,7 +636,18 @@
       if (dotEl) dotEl.style.opacity = e.toFixed(3);
     }
 
+    var scrollTimer = 0;
+    var scrolling = false;
     function onScroll() {
+      if (!scrolling) {
+        scrolling = true;
+        document.documentElement.classList.add("is-scrolling");
+      }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        scrolling = false;
+        document.documentElement.classList.remove("is-scrolling");
+      }, 140);
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(applyMorph);
