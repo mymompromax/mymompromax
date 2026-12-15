@@ -7,11 +7,16 @@
 <meta name="theme-color" content="#faf7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#160e1e" media="(prefers-color-scheme: dark)">
 <title>MYMOMPROMAX</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <style>
+  @font-face {
+    font-family: Manrope;
+    font-style: normal;
+    font-weight: 500 800;
+    font-display: swap;
+    src: url("manrope-latin.woff2") format("woff2");
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     color-scheme: light;
@@ -107,7 +112,7 @@
     width: 100%;
     height: auto;
     display: block;
-    animation: fadein 1.2s ease-out 0.15s backwards;
+    animation: fadein 0.8s ease-out backwards;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -313,6 +318,7 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     text-align: left;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .widget:hover { background: var(--pill-hover); translate: 0 -2px; }
@@ -341,6 +347,7 @@
     color: var(--ink);
     text-decoration: none;
     font-size: 0.86rem; font-weight: 600; letter-spacing: 0.01em; text-align: left;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .chip:hover { background: var(--pill-hover); translate: 0 -2px; }
@@ -385,6 +392,7 @@
     box-shadow: var(--pill-shadow);
     color: var(--ink);
     text-decoration: none;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s backwards;
     transition: translate 0.2s ease, background 0.2s ease;
   }
   .social:hover { translate: 0 -2px; background: var(--pill-hover); }
@@ -441,7 +449,7 @@
 
   <div class="stage">
   <div class="banner-wrap">
-    <img src="logo.png" alt="" width="1024" height="1024" decoding="async">
+    <img src="logo.webp" alt="" width="768" height="768" decoding="async">
     <div class="banner-gradient"></div>
   </div>
 
