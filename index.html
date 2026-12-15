@@ -107,7 +107,6 @@
     height: auto;
     display: block;
     animation: fadein 1.2s ease-out 0.15s backwards;
-    will-change: opacity;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -192,7 +191,6 @@
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
     opacity: 0;
-    will-change: opacity, transform;
   }
   .mastrow {
     position: relative;
@@ -215,14 +213,12 @@
     filter: drop-shadow(0 0 5px var(--title-glow));
     white-space: nowrap;
     transform-origin: center center;
-    will-change: transform;
   }
   .m-dot {
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--accent);
     opacity: 0;
-    will-change: opacity;
   }
   .m-user {
     font-size: clamp(0.74rem, 3.4vw, 0.82rem);
@@ -232,7 +228,6 @@
     color: var(--accent);
     white-space: nowrap;
     transform-origin: center center;
-    will-change: transform;
   }
   @keyframes fadein {
     from { opacity: 0; }
@@ -314,7 +309,6 @@
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     box-shadow: var(--pill-shadow);
-    backdrop-filter: blur(16px);
     color: var(--ink);
     text-decoration: none;
     font-size: 0.95rem;
@@ -347,7 +341,6 @@
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     box-shadow: var(--pill-shadow);
-    backdrop-filter: blur(16px);
     color: var(--ink);
     text-decoration: none;
     font-size: 0.86rem; font-weight: 600; letter-spacing: 0.01em; text-align: left;
@@ -394,7 +387,6 @@
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     box-shadow: var(--pill-shadow);
-    backdrop-filter: blur(16px);
     color: var(--ink);
     text-decoration: none;
     transition: translate 0.2s ease, background 0.2s ease;
