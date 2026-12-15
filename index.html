@@ -112,7 +112,10 @@
     width: 100%;
     height: auto;
     display: block;
-    animation: fadein 0.8s ease-out backwards;
+    opacity: 0;
+  }
+  .banner-wrap img.is-in {
+    animation: fadein 1.2s ease forwards;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -412,6 +415,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .widget, .chip, .follow-link, .mastrow, .banner-wrap img { animation: none; }
+    .banner-wrap img { opacity: 1; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
   @media (max-aspect-ratio: 2/3) {
@@ -668,11 +672,21 @@
       placeShare();
     });
     var logo = document.querySelector(".banner-wrap img");
-    if (logo && !logo.complete) {
-      logo.addEventListener("load", function () {
-        onResize();
-        placeShare();
+    function revealLogo() {
+      if (!logo || logo.dataset.shown) return;
+      logo.dataset.shown = "1";
+      onResize();
+      placeShare();
+      if (reduceMotion) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          logo.classList.add("is-in");
+        });
       });
+    }
+    if (logo) {
+      if (logo.complete && logo.naturalWidth) revealLogo();
+      else logo.addEventListener("load", revealLogo);
     }
     updateRoom();
     measure();
