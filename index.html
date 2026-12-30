@@ -103,9 +103,14 @@
     align-items: center;
     overflow: hidden;
   }
-  /* The hero fade is stretched over a broad height, with stops tied to the
-     banner size using fixed vw lengths rather than percentages of the stage
-     height, so switching to a taller tab panel does not change it. */
+  /* Smooth multi-stop hero fade: the alpha rises in gradually shifting
+     steps (no abrupt jump or flat tail, so there is no rough band/border)
+     and is strong enough to read clearly as a fade, while staying at only
+     ~0.78 over the bottom flames of the artwork (56vw, or 76vw on tall
+     screens, see the tall-screen rules below) so the logo remains visible
+     underneath. The fade completes to the background below the artwork
+     (103vw, or 146vw on tall screens) and continues to the bottommost
+     point at 100%. */
   .stage::after {
     content: "";
     position: absolute;
@@ -113,7 +118,7 @@
     pointer-events: none;
     z-index: 1;
     opacity: 1;
-    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.3) 24vw, rgba(var(--fade), 0.9) 45vw, var(--bg) 63vw);
+    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.22) 8vw, rgba(var(--fade), 0.38) 16vw, rgba(var(--fade), 0.51) 24vw, rgba(var(--fade), 0.6) 32vw, rgba(var(--fade), 0.68) 40vw, rgba(var(--fade), 0.74) 48vw, rgba(var(--fade), 0.78) 56vw, rgba(var(--fade), 0.82) 63vw, rgba(var(--fade), 0.88) 71vw, rgba(var(--fade), 0.93) 79vw, rgba(var(--fade), 0.97) 87vw, rgba(var(--fade), 0.99) 95vw, var(--bg) 103vw, var(--bg) 100%);
   }
   .banner-wrap {
     position: absolute;
@@ -587,7 +592,7 @@
       padding-top: 21vw;
     }
     .stage::after {
-      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.28) 20vw, rgba(var(--fade), 0.88) 39vw, var(--bg) 54vw);
+      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.21) 10vw, rgba(var(--fade), 0.36) 20vw, rgba(var(--fade), 0.47) 30vw, rgba(var(--fade), 0.56) 40vw, rgba(var(--fade), 0.64) 50vw, rgba(var(--fade), 0.7) 60vw, rgba(var(--fade), 0.75) 70vw, rgba(var(--fade), 0.78) 76vw, rgba(var(--fade), 0.82) 86vw, rgba(var(--fade), 0.88) 98vw, rgba(var(--fade), 0.94) 110vw, rgba(var(--fade), 0.97) 122vw, rgba(var(--fade), 0.99) 134vw, var(--bg) 146vw, var(--bg) 100%);
     }
   }
   /* Small phones: shrink the FOLLOW buttons slightly so all four fit */
