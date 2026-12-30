@@ -775,6 +775,30 @@
     var panelsWrap = document.querySelector(".tab-panels");
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); }).filter(Boolean);
 
+    /* Tab persistence: FEATURING (the first tab, and the HTML default) is
+       the starting tab whenever the link is opened fresh, but a reload
+       keeps the tab that was active. The active tab id lives in
+       sessionStorage (this tab session only), and the navigation type
+       tells a reload apart from a fresh navigation. */
+    var TAB_KEY = "mymompromax-active-tab";
+    function savedTabId() { try { return window.sessionStorage.getItem(TAB_KEY); } catch (e) { return null; } }
+    function saveTabId(id) { try { window.sessionStorage.setItem(TAB_KEY, id); } catch (e) {} }
+    function clearSavedTab() { try { window.sessionStorage.removeItem(TAB_KEY); } catch (e) {} }
+    function isReloadNavigation() {
+      try {
+        var entries = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation");
+        if (entries && entries.length) return entries[0].type === "reload";
+        if (window.performance && performance.navigation) return performance.navigation.type === 1;
+      } catch (e) {}
+      return false;
+    }
+    function restoreTabForLoad() {
+      if (!isReloadNavigation()) { clearSavedTab(); return; }
+      var id = savedTabId();
+      var match = id && tabs.filter(function (t) { return t.id === id; })[0];
+      if (match && match !== tabs[0]) activate(match, false);
+    }
+
     /* Keep the document height stable across tab switches: reserve the
        tallest panel's height on the wrapper, so the shorter panel gets
        empty space instead of shrinking the page (which made the browser
@@ -803,6 +827,7 @@
         if (panel) panel.hidden = !selected;
       });
       reserveTallest();
+      saveTabId(tab.id);
       if (focus) tab.focus();
       window.dispatchEvent(new Event("resize"));
     }
@@ -822,6 +847,7 @@
       });
     });
 
+    restoreTabForLoad();
     reserveTallest();
     window.addEventListener("resize", reserveTallest);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTallest);
