@@ -104,8 +104,9 @@
     overflow: hidden;
   }
   /* The hero fade is stretched from the top to the bottom of the stage.
-     The early stops stay tied to the banner size with fixed vw lengths so
-     the gradient covers through the title/name area, while the final
+     Its strong stop sits just above the title/name text (which starts at
+     padding-top: 26vh, or 21vw on tall screens, see the tall-screen rules
+     below), so the gradient covers over the title area, and the final
      100% stop stretches the fade to the bottommost point. */
   .stage::after {
     content: "";
@@ -114,7 +115,7 @@
     pointer-events: none;
     z-index: 1;
     opacity: 1;
-    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.3) 24vw, rgba(var(--fade), 0.9) 45vw, var(--bg) 100%);
+    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.3) 10vh, rgba(var(--fade), 0.9) 24vh, var(--bg) 100%);
   }
   .banner-wrap {
     position: absolute;
@@ -588,7 +589,7 @@
       padding-top: 21vw;
     }
     .stage::after {
-      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.28) 20vw, rgba(var(--fade), 0.88) 39vw, var(--bg) 100%);
+      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.28) 8vw, rgba(var(--fade), 0.88) 19vw, var(--bg) 100%);
     }
   }
   /* Small phones: shrink the FOLLOW buttons slightly so all four fit */
