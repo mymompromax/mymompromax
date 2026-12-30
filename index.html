@@ -366,7 +366,9 @@
     .tabs { gap: 18px; }
     .tab { padding-inline: 4px; }
   }
-  .tab-panels { width: 100%; max-width: 460px; }
+  /* Reserve at least the tallest panel's height (JS fine-tunes the exact
+     value) so switching tabs never changes the page height or jumps scroll. */
+  .tab-panels { width: 100%; max-width: 460px; min-height: 520px; }
   .tab-panel[hidden] { display: none; }
   .tab-panel:not([hidden]) { animation: panelIn 0.28s ease backwards; }
   /* No opacity in the panelIn/rise keyframes: opacity < 1 turns the element
@@ -770,6 +772,27 @@
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
     if (!tabs.length) return;
+    var panelsWrap = document.querySelector(".tab-panels");
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); }).filter(Boolean);
+
+    /* Keep the document height stable across tab switches: reserve the
+       tallest panel's height on the wrapper, so the shorter panel gets
+       empty space instead of shrinking the page (which made the browser
+       clamp and jump the scroll position). Panels are measured by briefly
+       unhiding them inside this synchronous task, before the next paint,
+       so there is no flicker or intermediate scroll change. */
+    function reserveTallest() {
+      if (!panelsWrap || !panels.length) return;
+      var tallest = 0;
+      var states = panels.map(function (p) { return p.hidden; });
+      panels.forEach(function (p) { p.hidden = false; });
+      panels.forEach(function (p) {
+        var h = Math.max(p.offsetHeight || 0, p.scrollHeight || 0);
+        if (h > tallest) tallest = h;
+      });
+      panels.forEach(function (p, i) { p.hidden = states[i]; });
+      if (tallest > 0) panelsWrap.style.minHeight = tallest + "px";
+    }
 
     function activate(tab, focus) {
       tabs.forEach(function (t) {
@@ -779,6 +802,7 @@
         var panel = document.getElementById(t.getAttribute("aria-controls"));
         if (panel) panel.hidden = !selected;
       });
+      reserveTallest();
       if (focus) tab.focus();
       window.dispatchEvent(new Event("resize"));
     }
@@ -797,6 +821,10 @@
         }
       });
     });
+
+    reserveTallest();
+    window.addEventListener("resize", reserveTallest);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTallest);
   })();
 
   (function () {
