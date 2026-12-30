@@ -103,16 +103,17 @@
     align-items: center;
     overflow: hidden;
   }
-  /* Hero fade stops are fixed vw lengths tied to the banner size (same approach
-     as the tall-screen rules below), not percentages of the stage height, so
-     switching to a taller tab panel does not stretch the overlay over the logo. */
+  /* Hero fade stops are fixed lengths (not percentages of the stage height,
+     so switching to a taller tab panel cannot stretch the overlay). The fade
+     completes just above the title text, which sits at padding-top: 26vh
+     (21vw on tall screens, see the tall-screen rules below). */
   .stage::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.3) 24vw, rgba(var(--fade), 0.9) 45vw, var(--bg) 63vw);
+    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.3) 10vh, rgba(var(--fade), 0.9) 19vh, var(--bg) 25vh);
   }
   .banner-wrap {
     position: absolute;
@@ -129,7 +130,7 @@
     opacity: 0;
   }
   .banner-wrap img.is-in {
-    animation: fadeinLogo 1.2s ease forwards;
+    animation: fadein 1.2s ease forwards;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -252,12 +253,6 @@
   @keyframes fadein {
     from { opacity: 0; }
     to { opacity: 1; }
-  }
-  /* Background logo settles at 70% opacity (kept separate from fadein,
-     which the top-bar title also uses at full opacity). */
-  @keyframes fadeinLogo {
-    from { opacity: 0; }
-    to { opacity: 0.7; }
   }
   .actions-top {
     display: flex;
@@ -579,7 +574,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .widget, .chip, .follow-link, .social, .mastrow, .banner-wrap img, .tab-panel { animation: none; }
-    .banner-wrap img { opacity: 0.7; }
+    .banner-wrap img { opacity: 1; }
     .share-mark, .pill, .widget, .chip, .follow-bubble, .social, .news-empty, .news-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
@@ -592,7 +587,7 @@
       padding-top: 21vw;
     }
     .stage::after {
-      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.28) 20vw, rgba(var(--fade), 0.88) 39vw, var(--bg) 54vw);
+      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.28) 8vw, rgba(var(--fade), 0.88) 15vw, var(--bg) 20vw);
     }
   }
   /* Small phones: shrink the FOLLOW buttons slightly so all four fit */
