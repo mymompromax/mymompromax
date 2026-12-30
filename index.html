@@ -37,6 +37,7 @@
     --tab-neon: #9333ea;
     --tab-neon-glow: rgba(147, 51, 234, 0.5);
     --icon-bg: rgba(44, 34, 51, 0.04);
+    --icon-tile: rgba(44, 34, 51, 0.09);
     --bar-bg: rgba(250, 247, 251, 0.82);
     --bar-line: rgba(58, 33, 72, 0.08);
     --title-glow: rgba(59, 7, 100, 0.28);
@@ -61,6 +62,7 @@
       --tab-neon: #c084fc;
       --tab-neon-glow: rgba(192, 132, 252, 0.75);
       --icon-bg: rgba(255, 255, 255, 0.05);
+      --icon-tile: rgba(255, 255, 255, 0.13);
       --bar-bg: rgba(22, 14, 30, 0.82);
       --bar-line: rgba(243, 232, 248, 0.12);
       --title-glow: rgba(255, 255, 255, 0.45);
@@ -469,24 +471,24 @@
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .widget:hover { background: var(--pill-hover); translate: 0 -2px; }
-  .widget.spotify .widget-icon { color: #1DB954; background: rgba(29, 185, 84, 0.12); }
-  .widget.apple .widget-icon { color: #FA233B; background: rgba(250, 35, 59, 0.12); }
-  .widget.youtube .widget-icon { color: #FF0033; background: rgba(255, 0, 51, 0.1); }
-  .widget.soundcloud .widget-icon { color: #FF5500; background: rgba(255, 85, 0, 0.12); }
+  .widget.spotify .widget-icon { color: #1DB954; background: rgba(29, 185, 84, 0.17); }
+  .widget.apple .widget-icon { color: #FA233B; background: rgba(250, 35, 59, 0.17); }
+  .widget.youtube .widget-icon { color: #FF0033; background: rgba(255, 0, 51, 0.15); }
+  .widget.soundcloud .widget-icon { color: #FF5500; background: rgba(255, 85, 0, 0.17); }
   /* (focus-visible outlines for these links live in the pointer:fine block above) */
   .widget-icon {
     width: 38px; height: 38px; flex: 0 0 38px;
     display: grid; place-items: center;
     border-radius: 11px;
-    background: var(--icon-bg);
+    background: var(--icon-tile);
     color: var(--accent);
   }
-  .widget-icon svg { width: 21px; height: 21px; display: block; }
+  .widget-icon svg { width: 23px; height: 23px; display: block; }
   .widget-arrow { margin-left: auto; color: var(--accent); font-size: 1rem; }
   .widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .chip {
-    display: flex; align-items: center; gap: 9px;
-    min-height: 48px; padding: 9px 12px;
+    display: flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 9px 10px;
     border-radius: 16px;
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
@@ -498,8 +500,18 @@
     transition: background 0.2s ease, translate 0.2s ease;
   }
   .chip:hover { background: var(--pill-hover); translate: 0 -2px; }
-  .chip-icon { display: grid; place-items: center; color: var(--accent); flex: 0 0 auto; }
+  .chip-icon {
+    display: grid; place-items: center; flex: 0 0 28px;
+    width: 28px; height: 28px; border-radius: 9px;
+    background: var(--icon-tile); color: var(--ink);
+  }
   .chip-icon svg { width: 19px; height: 19px; display: block; }
+  .chip.deezer .chip-icon { color: #a238ff; background: rgba(162, 56, 255, 0.14); }
+  .chip.amazon .chip-icon { color: #1287b8; background: rgba(37, 177, 214, 0.15); }
+  .chip.boomplay .chip-icon { color: #00a656; background: rgba(0, 180, 90, 0.14); }
+  .chip.anghami .chip-icon { color: #b14bf4; background: rgba(177, 75, 244, 0.13); }
+  .chip.iheart .chip-icon { color: #d31145; background: rgba(211, 17, 69, 0.12); }
+  .chip.kkbox .chip-icon { color: #e5459d; background: rgba(229, 69, 157, 0.13); }
   .follow-label { margin-top: 4px; }
   .follow-row {
     display: flex; justify-content: center; gap: 30px;
@@ -666,28 +678,28 @@
         <span class="widget-arrow" aria-hidden="true">→</span>
       </a>
     <div class="widget-grid">
-      <a class="chip" href="https://www.deezer.com/artist/429695491" target="_blank" rel="noopener noreferrer" aria-label="Deezer">
+      <a class="chip deezer" href="https://www.deezer.com/artist/429695491" target="_blank" rel="noopener noreferrer" aria-label="Deezer">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5.5" width="16" height="2.3" rx="1"></rect><rect x="7" y="10.8" width="13" height="2.3" rx="1"></rect><rect x="10" y="16.1" width="10" height="2.3" rx="1"></rect></svg></span><span>Deezer</span>
       </a>
-      <a class="chip" href="https://tidal.com/artist/mymompromax/90688001" target="_blank" rel="noopener noreferrer" aria-label="TIDAL">
+      <a class="chip tidal" href="https://tidal.com/artist/mymompromax/90688001" target="_blank" rel="noopener noreferrer" aria-label="TIDAL">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l3.6 3.6L12 10.4 8.4 6.8 12 3.2zm-5.2 8.4L10.4 15.2 6.8 18.8 3.2 15.2 6.8 11.6zm10.4 0l3.6 3.6-3.6 3.6-3.6-3.6 3.6-3.6z"></path></svg></span><span>TIDAL</span>
       </a>
-      <a class="chip" href="https://music.amazon.com/artists/B0HSS7V5ZK" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music">
+      <a class="chip amazon" href="https://music.amazon.com/artists/B0HSS7V5ZK" target="_blank" rel="noopener noreferrer" aria-label="Amazon Music">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5c2.4 2.2 5 3.2 7.5 3.2s5.1-1 7.5-3.2"></path><path d="M16.4 13.6l3 .5-1.7 2.2"></path></svg></span><span>Amazon</span>
       </a>
-      <a class="chip" href="https://www.boomplay.com/artists/EQL6Z_hTLUzBUP6_7JLchYjT" target="_blank" rel="noopener noreferrer" aria-label="Boomplay">
+      <a class="chip boomplay" href="https://www.boomplay.com/artists/EQL6Z_hTLUzBUP6_7JLchYjT" target="_blank" rel="noopener noreferrer" aria-label="Boomplay">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8v12.4l10-6.2L8 5.8z"></path></svg></span><span>Boomplay</span>
       </a>
-      <a class="chip" href="https://play.anghami.com/artist/30969076" target="_blank" rel="noopener noreferrer" aria-label="Anghami">
+      <a class="chip anghami" href="https://play.anghami.com/artist/30969076" target="_blank" rel="noopener noreferrer" aria-label="Anghami">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 14.5c1.2-2.4 2.6-4.2 4-5.4 1.2 2 2.2 4.4 2.8 7.2 1.2-3.4 2.6-6 4.2-7.8 1.6 2.2 2.8 5 3.6 8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span><span>Anghami</span>
       </a>
-      <a class="chip" href="https://www.iheart.com/artist/mymompromax-53321953/" target="_blank" rel="noopener noreferrer" aria-label="iHeart">
+      <a class="chip iheart" href="https://www.iheart.com/artist/mymompromax-53321953/" target="_blank" rel="noopener noreferrer" aria-label="iHeart">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-6.6-4.1-6.6-8.8C5.4 8.4 7.1 6.8 9.1 6.8c1.2 0 2.2.6 2.9 1.5.7-.9 1.7-1.5 2.9-1.5 2 0 3.7 1.6 3.7 4.4C18.6 15.9 12 20 12 20z"></path></svg></span><span>iHeart</span>
       </a>
-      <a class="chip" href="https://www.qobuz.com/no-en/interpreter/mymompromax/37019400" target="_blank" rel="noopener noreferrer" aria-label="Qobuz">
+      <a class="chip qobuz" href="https://www.qobuz.com/no-en/interpreter/mymompromax/37019400" target="_blank" rel="noopener noreferrer" aria-label="Qobuz">
         <span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="12" r="5.2"></circle><path d="M14.6 15.6L18 19" stroke-linecap="round"></path></svg></span><span>Qobuz</span>
       </a>
-      <a class="chip" href="https://www.kkbox.com/tw/en/artist/PZFWO0Yg4cM7sKJIyu" target="_blank" rel="noopener noreferrer" aria-label="KKBOX">
+      <a class="chip kkbox" href="https://www.kkbox.com/tw/en/artist/PZFWO0Yg4cM7sKJIyu" target="_blank" rel="noopener noreferrer" aria-label="KKBOX">
         <span class="chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="16" font-family="Manrope, sans-serif" font-weight="800" fill="currentColor">K</text></svg></span><span>KKBOX</span>
       </a>
     </div>
