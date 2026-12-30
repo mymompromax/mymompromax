@@ -198,8 +198,9 @@
     -webkit-text-stroke: 0.15px var(--name);
   }
   /* One fixed top bar holds the only copy of both texts.
-     At scroll top they sit large in the hero spot; scrolling shrinks them into the bar,
-     and the frosted background fades in with the same motion. No swap, no second drop. */
+     At scroll top they sit large in the hero spot; as the tab bar scrolls up
+     toward the bar they shrink into it, and the frosted background fades in
+     with the same motion. No swap, no second drop. */
   .topbar {
     position: fixed;
     top: 0;
@@ -365,7 +366,9 @@
     .tabs { gap: 18px; }
     .tab { padding-inline: 4px; }
   }
-  .tab-panels { width: 100%; max-width: 460px; }
+  /* Reserve at least the tallest panel's height (JS fine-tunes the exact
+     value) so switching tabs never changes the page height or jumps scroll. */
+  .tab-panels { width: 100%; max-width: 460px; min-height: 520px; }
   .tab-panel[hidden] { display: none; }
   .tab-panel:not([hidden]) { animation: panelIn 0.28s ease backwards; }
   /* No opacity in the panelIn/rise keyframes: opacity < 1 turns the element
@@ -769,6 +772,27 @@
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
     if (!tabs.length) return;
+    var panelsWrap = document.querySelector(".tab-panels");
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); }).filter(Boolean);
+
+    /* Keep the document height stable across tab switches: reserve the
+       tallest panel's height on the wrapper, so the shorter panel gets
+       empty space instead of shrinking the page (which made the browser
+       clamp and jump the scroll position). Panels are measured by briefly
+       unhiding them inside this synchronous task, before the next paint,
+       so there is no flicker or intermediate scroll change. */
+    function reserveTallest() {
+      if (!panelsWrap || !panels.length) return;
+      var tallest = 0;
+      var states = panels.map(function (p) { return p.hidden; });
+      panels.forEach(function (p) { p.hidden = false; });
+      panels.forEach(function (p) {
+        var h = Math.max(p.offsetHeight || 0, p.scrollHeight || 0);
+        if (h > tallest) tallest = h;
+      });
+      panels.forEach(function (p, i) { p.hidden = states[i]; });
+      if (tallest > 0) panelsWrap.style.minHeight = tallest + "px";
+    }
 
     function activate(tab, focus) {
       tabs.forEach(function (t) {
@@ -778,6 +802,7 @@
         var panel = document.getElementById(t.getAttribute("aria-controls"));
         if (panel) panel.hidden = !selected;
       });
+      reserveTallest();
       if (focus) tab.focus();
       window.dispatchEvent(new Event("resize"));
     }
@@ -796,6 +821,10 @@
         }
       });
     });
+
+    reserveTallest();
+    window.addEventListener("resize", reserveTallest);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTallest);
   })();
 
   (function () {
@@ -805,11 +834,11 @@
     var barBg = document.getElementById("barBg");
     var phName = document.querySelector(".ph-name");
     var phUser = document.querySelector(".ph-user");
+    var tabsEl = document.querySelector(".tabs");
     if (!nameEl || !userEl || !barBg || !phName || !phUser) return;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ticking = false;
     var cache = null;
-    var room = 0;
 
     function docCenter(el) {
       var x = 0;
@@ -843,7 +872,8 @@
         user: {
           hx: uHero.cx, hy: uHero.cy, bx: uBar.cx, by: uBar.cy,
           s: parseFloat(getComputedStyle(phUser).fontSize) / parseFloat(getComputedStyle(userEl).fontSize)
-        }
+        },
+        tabsTop: tabsEl ? docCenter(tabsEl).cy - tabsEl.offsetHeight / 2 : 0
       };
     }
 
@@ -861,14 +891,22 @@
         "translate3d(" + (vx - c.bx).toFixed(2) + "px," + (vy - c.by).toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
     }
 
-    function updateRoom() {
-      var el = document.scrollingElement || document.documentElement;
-      room = Math.max(0, el.scrollHeight - window.innerHeight);
-    }
-
-    function morphDistance() {
-      if (room < 1) return 1;
-      return room < 130 ? room : 130;
+    /* Progress is driven by the tab bar's own position: 0 while it sits at
+       its natural spot lower on the page, reaching 1 as it scrolls up to
+       just under the fixed masthead (45px tall). This ties the morph to
+       where the tabs actually are, not to the page's overall scroll height.
+       (The tab bar's document top is its on-screen top at scroll 0, and its
+       rect.top then decreases 1:1 with scrollY, so this stays stable.) */
+    function tabProgress() {
+      if (!tabsEl || !cache || cache.tabsTop < 1) {
+        var pf = window.scrollY / 130;
+        return pf > 1 ? 1 : pf < 0 ? 0 : pf;
+      }
+      var top = tabsEl.getBoundingClientRect().top;
+      var dist = cache.tabsTop - 45;
+      if (dist < 1) return window.scrollY > 0 ? 1 : 0;
+      var p = (cache.tabsTop - top) / dist;
+      return p > 1 ? 1 : p < 0 ? 0 : p;
     }
 
     function applyMorph() {
@@ -876,11 +914,9 @@
       if (!cache) measure();
       var p;
       if (reduceMotion) {
-        p = window.scrollY > 60 ? 1 : 0;
+        p = tabProgress() >= 0.25 ? 1 : 0;
       } else {
-        p = window.scrollY / morphDistance();
-        if (p > 1) p = 1;
-        if (p < 0) p = 0;
+        p = tabProgress();
       }
       place(nameEl, cache.name, p, 0);
       place(userEl, cache.user, p, 12);
@@ -902,7 +938,6 @@
 
     function onResize() {
       cache = null;
-      updateRoom();
       applyMorph();
     }
 
@@ -940,7 +975,6 @@
       if (logo.complete && logo.naturalWidth) revealLogo();
       else logo.addEventListener("load", revealLogo);
     }
-    updateRoom();
     measure();
     placeShare();
     if (document.fonts && document.fonts.ready) {
