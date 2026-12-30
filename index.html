@@ -17,7 +17,7 @@
     font-display: swap;
     src: url("manrope-latin.woff2") format("woff2");
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
     color-scheme: light;
     --bg: #faf7fb;
@@ -344,7 +344,13 @@
     color: var(--tab-neon);
     text-shadow: 0 0 6px var(--tab-neon-glow), 0 0 16px var(--tab-neon-glow);
   }
-  .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* Keyboard focus outlines only where a fine pointer exists; on touch
+     screens browsers can apply :focus-visible on tap and leave a
+     rectangular box around the tapped tab/link. */
+  @media (hover: hover) and (pointer: fine) {
+    .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .widget:focus-visible, .chip:focus-visible, .follow-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  }
   /* Keep the side lines visible on very narrow screens */
   @media (max-width: 400px) {
     .tabs { gap: 18px; }
@@ -428,6 +434,14 @@
     -webkit-backdrop-filter: blur(12px) saturate(1.4);
     backdrop-filter: blur(12px) saturate(1.4);
   }
+  /* Touch devices: smaller blur radius keeps the frosted look without
+     re-blurring a 12px backdrop for ~16 elements on every animation frame */
+  @media (pointer: coarse) {
+    .share-mark, .pill, .widget, .chip, .follow-bubble, .social, .news-empty, .news-card {
+      -webkit-backdrop-filter: blur(8px) saturate(1.3);
+      backdrop-filter: blur(8px) saturate(1.3);
+    }
+  }
   .widget {
     display: flex;
     align-items: center;
@@ -452,7 +466,7 @@
   .widget.apple .widget-icon { color: #FA233B; background: rgba(250, 35, 59, 0.12); }
   .widget.youtube .widget-icon { color: #FF0033; background: rgba(255, 0, 51, 0.1); }
   .widget.soundcloud .widget-icon { color: #FF5500; background: rgba(255, 85, 0, 0.12); }
-  .widget:focus-visible, .chip:focus-visible, .follow-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* (focus-visible outlines for these links live in the pointer:fine block above) */
   .widget-icon {
     width: 38px; height: 38px; flex: 0 0 38px;
     display: grid; place-items: center;
@@ -538,8 +552,9 @@
     to { translate: 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .widget, .chip, .follow-link, .mastrow, .banner-wrap img, .tab-panel { animation: none; }
+    .widget, .chip, .follow-link, .social, .mastrow, .banner-wrap img, .tab-panel { animation: none; }
     .banner-wrap img { opacity: 1; }
+    .share-mark, .pill, .widget, .chip, .follow-bubble, .social, .news-empty, .news-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
   @media (max-aspect-ratio: 2/3) {
