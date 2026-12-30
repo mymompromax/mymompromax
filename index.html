@@ -103,13 +103,14 @@
     align-items: center;
     overflow: hidden;
   }
-  /* Smooth multi-stop hero fade: the alpha rises in gradually tapering
-     steps (no abrupt jump or flat tail, so there is no rough band/border),
-     but stays translucent through the banner area — reaching only ~0.55
-     by the bottom of the artwork (63vw, or 86vw on tall screens, see the
-     tall-screen rules below) — so the logo, including its bottom flames,
-     remains clearly visible under the gradient. It then eases to a subtle
-     maximum at the bottommost point (100%). */
+  /* Smooth multi-stop hero fade: the alpha rises in gradually shifting
+     steps (no abrupt jump or flat tail, so there is no rough band/border)
+     and is strong enough to read clearly as a fade, while staying at only
+     ~0.6 over the bottom flames of the artwork (56vw, or 76vw on tall
+     screens, see the tall-screen rules below) so the logo remains visible
+     underneath. The fade completes to the background below the artwork
+     (103vw, or 146vw on tall screens) and continues to the bottommost
+     point at 100%. */
   .stage::after {
     content: "";
     position: absolute;
@@ -117,7 +118,7 @@
     pointer-events: none;
     z-index: 1;
     opacity: 1;
-    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.16) 8vw, rgba(var(--fade), 0.26) 16vw, rgba(var(--fade), 0.34) 24vw, rgba(var(--fade), 0.41) 32vw, rgba(var(--fade), 0.46) 40vw, rgba(var(--fade), 0.5) 48vw, rgba(var(--fade), 0.53) 56vw, rgba(var(--fade), 0.545) 63vw, rgba(var(--fade), 0.56) 75vw, rgba(var(--fade), 0.58) 100%);
+    background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.17) 8vw, rgba(var(--fade), 0.29) 16vw, rgba(var(--fade), 0.39) 24vw, rgba(var(--fade), 0.46) 32vw, rgba(var(--fade), 0.52) 40vw, rgba(var(--fade), 0.565) 48vw, rgba(var(--fade), 0.6) 56vw, rgba(var(--fade), 0.635) 63vw, rgba(var(--fade), 0.69) 71vw, rgba(var(--fade), 0.76) 79vw, rgba(var(--fade), 0.84) 87vw, rgba(var(--fade), 0.92) 95vw, var(--bg) 103vw, var(--bg) 100%);
   }
   .banner-wrap {
     position: absolute;
@@ -591,7 +592,7 @@
       padding-top: 21vw;
     }
     .stage::after {
-      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.15) 10vw, rgba(var(--fade), 0.24) 20vw, rgba(var(--fade), 0.32) 30vw, rgba(var(--fade), 0.38) 40vw, rgba(var(--fade), 0.43) 50vw, rgba(var(--fade), 0.47) 60vw, rgba(var(--fade), 0.5) 70vw, rgba(var(--fade), 0.515) 76vw, rgba(var(--fade), 0.53) 86vw, rgba(var(--fade), 0.545) 100vw, rgba(var(--fade), 0.56) 100%);
+      background: linear-gradient(to bottom, rgba(var(--fade), 0) 0, rgba(var(--fade), 0.16) 10vw, rgba(var(--fade), 0.27) 20vw, rgba(var(--fade), 0.36) 30vw, rgba(var(--fade), 0.43) 40vw, rgba(var(--fade), 0.49) 50vw, rgba(var(--fade), 0.54) 60vw, rgba(var(--fade), 0.575) 70vw, rgba(var(--fade), 0.6) 76vw, rgba(var(--fade), 0.63) 86vw, rgba(var(--fade), 0.69) 98vw, rgba(var(--fade), 0.77) 110vw, rgba(var(--fade), 0.85) 122vw, rgba(var(--fade), 0.92) 134vw, var(--bg) 146vw, var(--bg) 100%);
     }
   }
   /* Small phones: shrink the FOLLOW buttons slightly so all four fit */
