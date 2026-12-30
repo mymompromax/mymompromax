@@ -128,7 +128,7 @@
     opacity: 0;
   }
   .banner-wrap img.is-in {
-    animation: fadein 1.2s ease forwards;
+    animation: fadeinLogo 1.2s ease forwards;
   }
   .banner-gradient { display: none; }
   .sheet {
@@ -251,6 +251,12 @@
   @keyframes fadein {
     from { opacity: 0; }
     to { opacity: 1; }
+  }
+  /* Background logo settles at 70% opacity (kept separate from fadein,
+     which the top-bar title also uses at full opacity). */
+  @keyframes fadeinLogo {
+    from { opacity: 0; }
+    to { opacity: 0.7; }
   }
   .actions-top {
     display: flex;
@@ -572,7 +578,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .widget, .chip, .follow-link, .social, .mastrow, .banner-wrap img, .tab-panel { animation: none; }
-    .banner-wrap img { opacity: 1; }
+    .banner-wrap img { opacity: 0.7; }
     .share-mark, .pill, .widget, .chip, .follow-bubble, .social, .news-empty, .news-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   /* Tall screens: the logo is sized from width, so a vh offset drops the name below it. */
