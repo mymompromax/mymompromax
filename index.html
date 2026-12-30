@@ -35,8 +35,10 @@
     --pill-ink: #2c2233;
     --pill-hover: rgba(255, 255, 255, 0.95);
     --pill-shadow: 0 10px 30px rgba(44, 34, 51, 0.05);
-    --tab-neon: #9333ea;
-    --tab-neon-glow: rgba(147, 51, 234, 0.5);
+    --tab-highlight: #f3edff;
+    --tab-glow-core: rgba(147, 51, 234, 0.85);
+    --tab-neon-glow: rgba(147, 51, 234, 0.55);
+    --tab-glow-halo: rgba(147, 51, 234, 0.3);
     --icon-bg: rgba(44, 34, 51, 0.04);
     --icon-tile: rgba(44, 34, 51, 0.09);
     --bar-bg: rgba(250, 247, 251, 0.82);
@@ -60,8 +62,10 @@
       --pill-ink: #f6f1f8;
       --pill-hover: rgba(255, 255, 255, 0.1);
       --pill-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-      --tab-neon: #c084fc;
-      --tab-neon-glow: rgba(192, 132, 252, 0.75);
+      --tab-highlight: #faf5ff;
+      --tab-glow-core: rgba(192, 132, 252, 0.9);
+      --tab-neon-glow: rgba(192, 132, 252, 0.7);
+      --tab-glow-halo: rgba(192, 132, 252, 0.4);
       --icon-bg: rgba(255, 255, 255, 0.05);
       --icon-tile: rgba(255, 255, 255, 0.13);
       --bar-bg: rgba(22, 14, 30, 0.82);
@@ -343,16 +347,16 @@
     transition: color 0.2s ease, text-shadow 0.2s ease;
   }
   .tab:hover {
-    color: var(--tab-neon);
-    text-shadow: 0 0 12px var(--tab-neon-glow);
+    color: var(--tab-highlight);
+    text-shadow: 0 0 4px var(--tab-glow-core), 0 0 14px var(--tab-neon-glow), 0 0 28px var(--tab-glow-halo);
   }
   .tab:active {
-    color: var(--tab-neon);
-    text-shadow: 0 0 6px var(--tab-neon-glow), 0 0 16px var(--tab-neon-glow);
+    color: var(--tab-highlight);
+    text-shadow: 0 0 4px var(--tab-glow-core), 0 0 12px var(--tab-neon-glow), 0 0 26px var(--tab-glow-halo), 0 0 42px var(--tab-glow-halo);
   }
   .tab[aria-selected="true"] {
-    color: var(--tab-neon);
-    text-shadow: 0 0 6px var(--tab-neon-glow), 0 0 16px var(--tab-neon-glow);
+    color: var(--tab-highlight);
+    text-shadow: 0 0 4px var(--tab-glow-core), 0 0 12px var(--tab-neon-glow), 0 0 26px var(--tab-glow-halo), 0 0 42px var(--tab-glow-halo);
   }
   /* Keyboard focus outlines only where a fine pointer exists; on touch
      screens browsers can apply :focus-visible on tap and leave a
@@ -775,6 +779,30 @@
     var panelsWrap = document.querySelector(".tab-panels");
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); }).filter(Boolean);
 
+    /* Tab persistence: FEATURING (the first tab, and the HTML default) is
+       the starting tab whenever the link is opened fresh, but a reload
+       keeps the tab that was active. The active tab id lives in
+       sessionStorage (this tab session only), and the navigation type
+       tells a reload apart from a fresh navigation. */
+    var TAB_KEY = "mymompromax-active-tab";
+    function savedTabId() { try { return window.sessionStorage.getItem(TAB_KEY); } catch (e) { return null; } }
+    function saveTabId(id) { try { window.sessionStorage.setItem(TAB_KEY, id); } catch (e) {} }
+    function clearSavedTab() { try { window.sessionStorage.removeItem(TAB_KEY); } catch (e) {} }
+    function isReloadNavigation() {
+      try {
+        var entries = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation");
+        if (entries && entries.length) return entries[0].type === "reload";
+        if (window.performance && performance.navigation) return performance.navigation.type === 1;
+      } catch (e) {}
+      return false;
+    }
+    function restoreTabForLoad() {
+      if (!isReloadNavigation()) { clearSavedTab(); return; }
+      var id = savedTabId();
+      var match = id && tabs.filter(function (t) { return t.id === id; })[0];
+      if (match && match !== tabs[0]) activate(match, false);
+    }
+
     /* Keep the document height stable across tab switches: reserve the
        tallest panel's height on the wrapper, so the shorter panel gets
        empty space instead of shrinking the page (which made the browser
@@ -803,6 +831,7 @@
         if (panel) panel.hidden = !selected;
       });
       reserveTallest();
+      saveTabId(tab.id);
       if (focus) tab.focus();
       window.dispatchEvent(new Event("resize"));
     }
@@ -822,6 +851,7 @@
       });
     });
 
+    restoreTabForLoad();
     reserveTallest();
     window.addEventListener("resize", reserveTallest);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTallest);
