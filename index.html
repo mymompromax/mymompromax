@@ -198,8 +198,9 @@
     -webkit-text-stroke: 0.15px var(--name);
   }
   /* One fixed top bar holds the only copy of both texts.
-     At scroll top they sit large in the hero spot; scrolling shrinks them into the bar,
-     and the frosted background fades in with the same motion. No swap, no second drop. */
+     At scroll top they sit large in the hero spot; as the tab bar scrolls up
+     toward the bar they shrink into it, and the frosted background fades in
+     with the same motion. No swap, no second drop. */
   .topbar {
     position: fixed;
     top: 0;
@@ -805,11 +806,11 @@
     var barBg = document.getElementById("barBg");
     var phName = document.querySelector(".ph-name");
     var phUser = document.querySelector(".ph-user");
+    var tabsEl = document.querySelector(".tabs");
     if (!nameEl || !userEl || !barBg || !phName || !phUser) return;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ticking = false;
     var cache = null;
-    var room = 0;
 
     function docCenter(el) {
       var x = 0;
@@ -843,7 +844,8 @@
         user: {
           hx: uHero.cx, hy: uHero.cy, bx: uBar.cx, by: uBar.cy,
           s: parseFloat(getComputedStyle(phUser).fontSize) / parseFloat(getComputedStyle(userEl).fontSize)
-        }
+        },
+        tabsTop: tabsEl ? docCenter(tabsEl).cy - tabsEl.offsetHeight / 2 : 0
       };
     }
 
@@ -861,14 +863,22 @@
         "translate3d(" + (vx - c.bx).toFixed(2) + "px," + (vy - c.by).toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
     }
 
-    function updateRoom() {
-      var el = document.scrollingElement || document.documentElement;
-      room = Math.max(0, el.scrollHeight - window.innerHeight);
-    }
-
-    function morphDistance() {
-      if (room < 1) return 1;
-      return room < 130 ? room : 130;
+    /* Progress is driven by the tab bar's own position: 0 while it sits at
+       its natural spot lower on the page, reaching 1 as it scrolls up to
+       just under the fixed masthead (45px tall). This ties the morph to
+       where the tabs actually are, not to the page's overall scroll height.
+       (The tab bar's document top is its on-screen top at scroll 0, and its
+       rect.top then decreases 1:1 with scrollY, so this stays stable.) */
+    function tabProgress() {
+      if (!tabsEl || !cache || cache.tabsTop < 1) {
+        var pf = window.scrollY / 130;
+        return pf > 1 ? 1 : pf < 0 ? 0 : pf;
+      }
+      var top = tabsEl.getBoundingClientRect().top;
+      var dist = cache.tabsTop - 45;
+      if (dist < 1) return window.scrollY > 0 ? 1 : 0;
+      var p = (cache.tabsTop - top) / dist;
+      return p > 1 ? 1 : p < 0 ? 0 : p;
     }
 
     function applyMorph() {
@@ -876,11 +886,9 @@
       if (!cache) measure();
       var p;
       if (reduceMotion) {
-        p = window.scrollY > 60 ? 1 : 0;
+        p = tabProgress() >= 0.25 ? 1 : 0;
       } else {
-        p = window.scrollY / morphDistance();
-        if (p > 1) p = 1;
-        if (p < 0) p = 0;
+        p = tabProgress();
       }
       place(nameEl, cache.name, p, 0);
       place(userEl, cache.user, p, 12);
@@ -902,7 +910,6 @@
 
     function onResize() {
       cache = null;
-      updateRoom();
       applyMorph();
     }
 
@@ -940,7 +947,6 @@
       if (logo.complete && logo.naturalWidth) revealLogo();
       else logo.addEventListener("load", revealLogo);
     }
-    updateRoom();
     measure();
     placeShare();
     if (document.fonts && document.fonts.ready) {
