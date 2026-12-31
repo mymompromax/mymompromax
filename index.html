@@ -1033,7 +1033,9 @@
 
 
   document.getElementById("shareBtn").addEventListener("click", async function () {
-    var url = location.href.split("?")[0];
+    /* Always share the canonical live URL, even when the page is opened
+       from a local/preview address (where location.href would differ). */
+    var url = "https://mymompromax.github.io/mymompromax/";
     var toast = document.getElementById("toast");
     if (navigator.share) {
       try {
