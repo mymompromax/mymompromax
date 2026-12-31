@@ -616,13 +616,15 @@
     letter-spacing: 0.06em;
     color: var(--muted);
   }
-  /* Snowfall overlay: fixed canvas above the page, below the top bar (z-50).
-     Completely hidden under reduced-motion or on detected low-power devices. */
+  /* Snowfall overlay: canvas anchored to the document (not the viewport),
+     so flakes scroll together with the page instead of hovering fixed over
+     it. Its height is set from JS to the full document height. Completely
+     hidden under reduced-motion or on detected low-power devices. */
   #snowfall {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
     pointer-events: none;
     z-index: 40;
   }
@@ -1053,9 +1055,11 @@
     }
   });
 
-  /* Snowfall: a small capped canvas simulation (max 150 flakes, DPR capped
-     at 2). It never runs under reduced-motion or on low-power devices, and
-     pauses while the tab is hidden. Flake colour follows the colour scheme:
+  /* Snowfall: a small capped canvas simulation over the full document
+     height (max 260 flakes, DPR capped at 2), anchored to the page so it
+     scrolls with the content instead of hovering over the viewport. It
+     never runs under reduced-motion or on low-power devices, and pauses
+     while the tab is hidden. Flake colour follows the colour scheme:
      white in dark mode, soft blue-grey in light mode so it stays visible
      on the pale background. */
   (function () {
@@ -1088,11 +1092,16 @@
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
-      h = window.innerHeight;
+      h = Math.max(
+        window.innerHeight,
+        document.documentElement.scrollHeight || 0,
+        document.body ? document.body.scrollHeight : 0
+      );
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
+      canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(150, Math.max(40, Math.round((w * h) / 14000)));
+      var count = Math.min(260, Math.max(50, Math.round((w * h) / 14000)));
       while (flakes.length < count) flakes.push(newFlake(true));
       if (flakes.length > count) flakes.length = count;
     }
@@ -1137,6 +1146,7 @@
       resize();
       if (disabled()) stop();
     }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
 
     resize();
     start();
